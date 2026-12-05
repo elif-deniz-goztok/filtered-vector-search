@@ -8,8 +8,14 @@ Kullanim:  docker compose up -d
 
 Girdi:  papers tablosu (load_pg.py), data/queries_<n>.npy, data/workload_<n>.parquet
 Cikti:  results/pg_<n>.parquet     her satir bir olcum:
-          strategy, qid, corr, target_sel, rep, latency_ms, n_ret, recall, timeout
+          strategy, qid, corr, target_sel, rep, latency_ms, n_ret, recall, timeout,
+          path (sadece chooser: exact / hnsw_iter / fallback_exact)
         results/pg_plans_<n>.json  strateji x (corr, sel) icin EXPLAIN plan dugumleri
+
+Recall@k (tie'lara dayanikli, ANN-Benchmarks tanimi): donen bir sonuc, mesafesi
+ground truth'taki k. komsunun mesafesinden (+1e-5) buyuk degilse dogru sayilir.
+Ayni mesafedeki kopyalar (ayni metin) yuzunden kesin aramanin bile farkli id
+dondurmesi boylece hata sayilmaz.
 
 Stratejiler (hepsi ayni SQL: WHERE <filtre> ORDER BY embedding <=> q LIMIT k):
   exact       Vektor index'leri yok. Filtre B-tree (bitmap) ya da seq scan ile,
@@ -21,6 +27,9 @@ Stratejiler (hepsi ayni SQL: WHERE <filtre> ORDER BY embedding <=> q LIMIT k):
   pg_default  Hicbir sey zorlanmaz: tum index'ler var, pgvector varsayilanlari
               (ef_search=40, probes=1, iterative kapali). Planner kendi secer.
               Chooser'in yenmesi gereken referans.
+  chooser     db/chooser.sql'deki filtered_knn(): planner'in selectivity tahmini
+              < %1 ise exact, degilse HNSW + iterative scan; k'dan az sonuc donerse
+              exact'e fallback. HNSW ve B-tree index'leri var (IVFFlat gizli).
 
 Bir stratejinin index'leri bir transaction icinde DROP INDEX ile gizlenir ve
 transaction sonunda ROLLBACK edilir; veritabaninda kalici degisiklik olmaz.
@@ -56,7 +65,9 @@ STRATEGIES = {
     "ivf_iter": dict(drop=["hnsw"], gucs={**FORCE_INDEX, "ivfflat.probes": "10",
                                           "ivfflat.iterative_scan": "relaxed_order"}),
     "pg_default": dict(drop=[], gucs={}),
+    "chooser": dict(drop=["ivf"], gucs={}, func=True),
 }
+CHOOSER_THRESHOLD = 0.01  # q<20 denemesindeki exact / hnsw_iter kesisim noktasindan
 
 
 def plan_nodes(plan):
@@ -90,8 +101,10 @@ def main():
     if args.q is not None:
         wl = wl[wl["qid"] < args.q]
     wl = wl.reset_index(drop=True)
-    gts = [set(g[: args.k]) for g in wl["gt_ids"]]
     gt_den = [min(args.k, len(g)) for g in wl["gt_ids"]]
+    # k. komsunun cosine mesafesi (embedding'ler normalize: mesafe = 1 - benzerlik)
+    gt_thr = [1.0 - float(s[d - 1]) + 1e-5 if d else 0.0
+              for s, d in zip(wl["gt_sims"], gt_den)]
     print(f"{len(wl)} (sorgu, filtre) cifti x {len(args.strategies)} strateji x {args.reps} tekrar")
 
     rows, plans = [], {}
@@ -100,6 +113,7 @@ def main():
         cur = conn.cursor()
         cur.execute("SELECT extversion FROM pg_extension WHERE extname='vector'")
         print(f"pgvector {cur.fetchone()[0]}")
+        cur.execute((ROOT / "db" / "chooser.sql").read_text(encoding="utf-8"))
 
         for strat in args.strategies:
             cfg = STRATEGIES[strat]
@@ -112,45 +126,55 @@ def main():
                     cur.execute(f"SET LOCAL {k} = '{v}'")
                 cur.execute(f"SET LOCAL statement_timeout = '{args.timeout}s'")
 
-                def sql_for(i):
-                    return (f"SELECT id FROM papers WHERE {wl.at[i, 'where_sql']} "
-                            f"ORDER BY embedding <=> %s LIMIT {args.k}")
+                def query_for(i):
+                    q, pred = Q[wl.at[i, "qid"]], wl.at[i, "where_sql"]
+                    if cfg.get("func"):
+                        return ("SELECT id, dist, path FROM filtered_knn(%s, %s, %s, %s)",
+                                (pred, q, args.k, CHOOSER_THRESHOLD))
+                    return (f"SELECT id, (embedding <=> %s)::float8, NULL::text "
+                            f"FROM papers WHERE {pred} "
+                            f"ORDER BY embedding <=> %s LIMIT {args.k}", (q, q))
 
                 # Plan kaydi: her (corr, sel) icin ilk sorgunun plani
                 for (corr, sel), grp in wl.groupby(["corr", "target_sel"]):
-                    i = grp.index[0]
-                    cur.execute("EXPLAIN (FORMAT JSON) " + sql_for(i), (Q[wl.at[i, "qid"]],))
+                    sql, params = query_for(grp.index[0])
+                    cur.execute("EXPLAIN (FORMAT JSON) " + sql, params)
                     plans.setdefault(strat, {})[f"{corr}|{sel}"] = plan_nodes(cur.fetchone()[0])
 
                 # Isinma: olcumden once ilk 20 cifti bir kez calistir
                 for i in range(min(20, len(wl))):
                     try:
                         with conn.transaction():
-                            cur.execute(sql_for(i), (Q[wl.at[i, "qid"]],))
+                            cur.execute(*query_for(i))
                             cur.fetchall()
                     except psycopg.errors.QueryCanceled:
                         pass
 
                 for rep in range(args.reps):
                     for i in range(len(wl)):
-                        q = Q[wl.at[i, "qid"]]
+                        sql, params = query_for(i)
                         timeout = False
                         try:
                             with conn.transaction():  # SAVEPOINT: timeout tum olcumu bozmasin
                                 t0 = time.perf_counter()
-                                cur.execute(sql_for(i), (q,))
-                                ids = [r[0] for r in cur.fetchall()]
+                                cur.execute(sql, params)
+                                res_rows = cur.fetchall()
                                 ms = (time.perf_counter() - t0) * 1000
                         except psycopg.errors.QueryCanceled:
-                            ids, ms, timeout = [], args.timeout * 1000.0, True
-                        rec = len(gts[i] & set(ids)) / gt_den[i] if gt_den[i] else 1.0
+                            res_rows, ms, timeout = [], args.timeout * 1000.0, True
+                        if gt_den[i]:
+                            good = sum(1 for r in res_rows if r[1] <= gt_thr[i])
+                            rec = min(good, gt_den[i]) / gt_den[i]
+                        else:
+                            rec = 1.0
+                        path = res_rows[0][2] if res_rows else None
                         rows.append((strat, int(wl.at[i, "qid"]), wl.at[i, "corr"],
-                                     float(wl.at[i, "target_sel"]), rep, ms, len(ids),
-                                     rec, timeout))
+                                     float(wl.at[i, "target_sel"]), rep, ms, len(res_rows),
+                                     rec, timeout, path))
                     print(f"  tekrar {rep+1}/{args.reps} bitti  ({time.time()-t_strat:.0f} sn)")
 
     res = pd.DataFrame(rows, columns=["strategy", "qid", "corr", "target_sel", "rep",
-                                      "latency_ms", "n_ret", "recall", "timeout"])
+                                      "latency_ms", "n_ret", "recall", "timeout", "path"])
     out = ROOT / "results" / f"pg_{args.n}.parquet"
     out.parent.mkdir(exist_ok=True)
     res.to_parquet(out, index=False)
@@ -169,6 +193,11 @@ def main():
         t = summ.loc[corr]
         cell = (t["recall"].map("{:.2f}".format) + " / " + t["p50"].map("{:.1f}".format))
         print(cell.unstack("strategy").to_string())
+    ch = res[res["strategy"] == "chooser"]
+    if len(ch):
+        print("\n--- chooser: secilen yol (olcumlerin orani) ---")
+        print(pd.crosstab([ch["corr"], ch["target_sel"]], ch["path"], normalize="index")
+                .round(2).to_string())
     print(f"\nTimeout: {int(res['timeout'].sum())} olcum")
     print(f"Sonuclar: {out}")
 

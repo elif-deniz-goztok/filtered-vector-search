@@ -7,3 +7,5 @@ pyarrow>=16
 huggingface_hub>=0.24
 # torch'u CUDA'li olarak ONCE ayri kurun (README), yoksa CPU surumu gelir
 sentence-transformers>=3.0
+matplotlib>=3.8
+tabulate>=0.9

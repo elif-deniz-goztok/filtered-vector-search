@@ -1,0 +1,231 @@
+"""run_pg.py sonuclarini analiz eder: oracle'i hesaplar, ozet tablolari ve rapor
+figurlerini uretir.
+
+Kullanim:  python scripts/analyze.py              (1M)
+           python scripts/analyze.py --n 10000
+
+Girdi:  results/pg_<n>.parquet
+Cikti:  results/summary_<n>.csv     (corr, sel, strateji) basina recall, p50, p99,
+                                     n_ret, tekrarlar arasi latency CV
+        results/headline_<n>.md      chooser vs oracle vs pg_default vs sabit stratejiler
+        paper/figs/recall.pdf, latency.pdf, chooser.pdf  (+ .png)
+
+Degerlendirme kumesi: chooser'in %1 esigi ilk CALIB sorguda (qid < 20) secildi;
+butun tablo ve figurler geri kalan sorgular (qid >= 20) uzerinden hesaplanir.
+
+Oracle: her (sorgu, filtre) cifti icin sabit stratejiler arasindan recall >= 0.9
+saglayanlarin en hizlisi (exact her zaman saglar). Gercekte bilinemez; chooser'in
+ulasabilecegi ust sinir.
+
+Latency: once her sorgu icin tekrarlarin medyani, sonra sorgular uzerinden p50/p99.
+"""
+import argparse
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+FIXED = ["exact", "hnsw_post", "hnsw_iter", "ivf_post", "ivf_iter"]
+ORDER = FIXED + ["pg_default", "chooser", "oracle"]
+LABEL = {"exact": "exact", "hnsw_post": "HNSW post-filter", "hnsw_iter": "HNSW iterative",
+         "ivf_post": "IVFFlat post-filter", "ivf_iter": "IVFFlat iterative",
+         "pg_default": "PostgreSQL default", "chooser": "chooser", "oracle": "oracle"}
+# Dogrulanmis kategorik palet (validate_palette.js: light modda tum kontroller PASS).
+# Kontrast uyarisi nedeniyle her seri ayrica marker sekliyle ayrilir.
+COLOR = {"exact": "#257de0", "hnsw_post": "#f47230", "hnsw_iter": "#00b894",
+         "ivf_post": "#f2a600", "ivf_iter": "#ee7fac", "pg_default": "#008a17",
+         "chooser": "#6a4ce2", "oracle": "#555555"}
+MARKER = {"exact": "o", "hnsw_post": "s", "hnsw_iter": "^", "ivf_post": "D",
+          "ivf_iter": "v", "pg_default": "P", "chooser": "*", "oracle": "X"}
+CORR_TITLE = {"none": "no correlation", "pos": "positive correlation",
+              "neg": "negative correlation"}
+RECALL_OK = 0.9
+
+
+def per_query(res):
+    return (res.groupby(["strategy", "corr", "target_sel", "qid"])
+               .agg(lat=("latency_ms", "median"),
+                    lat_cv=("latency_ms", lambda x: x.std(ddof=0) / x.mean() if x.mean() else 0),
+                    recall=("recall", "mean"), n_ret=("n_ret", "mean"),
+                    timeout=("timeout", "any"))
+               .reset_index())
+
+
+def add_oracle(pq):
+    fx = pq[pq["strategy"].isin(FIXED)].copy()
+    fx["ok"] = fx["recall"] >= RECALL_OK
+    fx = fx[fx["ok"]]
+    best = fx.loc[fx.groupby(["corr", "target_sel", "qid"])["lat"].idxmin()].copy()
+    best["oracle_pick"] = best["strategy"]
+    best["strategy"] = "oracle"
+    return pd.concat([pq, best.drop(columns="ok")], ignore_index=True)
+
+
+def summarize(pq):
+    return (pq.groupby(["corr", "target_sel", "strategy"])
+              .agg(recall=("recall", "mean"), p50_ms=("lat", "median"),
+                   p99_ms=("lat", lambda x: np.percentile(x, 99)),
+                   n_ret=("n_ret", "mean"), lat_cv=("lat_cv", "median"),
+                   timeouts=("timeout", "sum"))
+              .reset_index())
+
+
+def headline(pq, summ):
+    orc = pq[pq["strategy"] == "oracle"].set_index(["corr", "target_sel", "qid"])["lat"]
+    rows = []
+    for s in ORDER:
+        d = pq[pq["strategy"] == s]
+        if d.empty:
+            continue
+        cells = summ[summ["strategy"] == s]
+        ratio = d.set_index(["corr", "target_sel", "qid"])["lat"] / orc
+        rows.append({
+            "strategy": LABEL[s],
+            "mean recall": d["recall"].mean(),
+            "cells recall>=0.9": f"{(cells['recall'] >= RECALL_OK).sum()}/{len(cells)}",
+            "queries recall<0.5": f"{(d['recall'] < 0.5).mean():.1%}",
+            "p50 ms": d["lat"].median(),
+            "p99 ms": np.percentile(d["lat"], 99),
+            "slowdown vs oracle (geo-mean)": float(np.exp(np.log(ratio.dropna()).mean())),
+        })
+    return pd.DataFrame(rows)
+
+
+def plot(summ, figdir):
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    plt.rcParams.update({
+        "font.size": 8, "axes.titlesize": 8, "axes.labelsize": 8,
+        "xtick.labelsize": 7, "ytick.labelsize": 7, "legend.fontsize": 7,
+        "axes.spines.top": False, "axes.spines.right": False,
+        "axes.edgecolor": "#888888", "xtick.color": "#555555", "ytick.color": "#555555",
+        "axes.grid": True, "grid.color": "#e6e6e6", "grid.linewidth": 0.6,
+        "pdf.fonttype": 42, "ps.fonttype": 42,
+    })
+    corrs = [c for c in ["none", "pos", "neg"] if c in summ["corr"].unique()]
+    from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
+
+    def pct_axis(ax):
+        ax.set_xscale("log")
+        ax.xaxis.set_major_locator(FixedLocator([0.1, 1, 10, 100]))
+        ax.xaxis.set_minor_locator(NullLocator())
+        ax.xaxis.set_major_formatter(FuncFormatter(lambda v, _: f"{v:g}"))
+
+    def panel_fig(metric, strategies, ylabel, fname, logy):
+        fig, axes = plt.subplots(1, len(corrs), figsize=(7.0, 2.3), sharey=True)
+        axes = np.atleast_1d(axes)
+        for ax, corr in zip(axes, corrs):
+            d = summ[summ["corr"] == corr]
+            for s in strategies:
+                ds = d[d["strategy"] == s].sort_values("target_sel")
+                if ds.empty:
+                    continue
+                main = s in ("chooser", "oracle")
+                ax.plot(ds["target_sel"] * 100, ds[metric], color=COLOR[s],
+                        marker=MARKER[s], markersize=6 if main else 4.5,
+                        linewidth=1.8 if main else 1.2,
+                        linestyle="--" if s == "oracle" else "-",
+                        markeredgecolor="white", markeredgewidth=0.6,
+                        label=LABEL[s], zorder=3 if main else 2)
+            pct_axis(ax)
+            if logy:
+                ax.set_yscale("log")
+            ax.set_title(CORR_TITLE[corr], color="#222222")
+            ax.set_xlabel("filter selectivity (%)")
+        axes[0].set_ylabel(ylabel)
+        if metric == "recall":
+            axes[0].set_ylim(-0.03, 1.03)
+        h, lab = axes[0].get_legend_handles_labels()
+        fig.legend(h, lab, loc="upper center", ncol=len(lab), frameon=False,
+                   bbox_to_anchor=(0.5, 1.07), handlelength=1.8, columnspacing=1.0)
+        fig.tight_layout()
+        for ext in ("pdf", "png"):
+            fig.savefig(figdir / f"{fname}.{ext}", bbox_inches="tight", dpi=200)
+        plt.close(fig)
+
+    all_s = FIXED + ["pg_default", "chooser"]
+    panel_fig("recall", all_s, "recall@10 (mean)", "recall", logy=False)
+    panel_fig("p50_ms", all_s, "p50 latency (ms)", "latency", logy=True)
+
+    # Chooser figuru: ust satir recall, alt satir latency; sadece 3 seri
+    three = ["pg_default", "chooser", "oracle"]
+    fig, axes = plt.subplots(2, len(corrs), figsize=(7.0, 3.6), sharex=True, sharey="row")
+    for j, corr in enumerate(corrs):
+        d = summ[summ["corr"] == corr]
+        for i, (metric, logy) in enumerate([("recall", False), ("p50_ms", True)]):
+            ax = axes[i, j]
+            for s in three:
+                ds = d[d["strategy"] == s].sort_values("target_sel")
+                ax.plot(ds["target_sel"] * 100, ds[metric], color=COLOR[s],
+                        marker=MARKER[s], markersize=5.5, linewidth=1.6,
+                        linestyle="--" if s == "oracle" else "-",
+                        markeredgecolor="white", markeredgewidth=0.6, label=LABEL[s])
+            pct_axis(ax)
+            if logy:
+                ax.set_yscale("log")
+            if i == 0:
+                ax.set_title(CORR_TITLE[corr], color="#222222")
+                ax.set_ylim(-0.03, 1.03)
+            else:
+                ax.set_xlabel("filter selectivity (%)")
+    axes[0, 0].set_ylabel("recall@10 (mean)")
+    axes[1, 0].set_ylabel("p50 latency (ms)")
+    h, lab = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.04))
+    fig.tight_layout()
+    for ext in ("pdf", "png"):
+        fig.savefig(figdir / f"chooser.{ext}", bbox_inches="tight", dpi=200)
+    plt.close(fig)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n", type=int, default=1_000_000)
+    ap.add_argument("--calib", type=int, default=20, help="esik secimi icin kullanilan sorgu sayisi")
+    args = ap.parse_args()
+
+    res = pd.read_parquet(ROOT / "results" / f"pg_{args.n}.parquet")
+    res = res[res["qid"] >= args.calib]
+    print(f"Degerlendirme: {res['qid'].nunique()} sorgu (qid >= {args.calib}), "
+          f"{res['rep'].nunique()} tekrar, {res['strategy'].nunique()} strateji")
+
+    pq = add_oracle(per_query(res))
+    summ = summarize(pq)
+    summ.round(4).to_csv(ROOT / "results" / f"summary_{args.n}.csv", index=False)
+
+    head = headline(pq, summ)
+    pd.set_option("display.width", 160)
+    print("\n=== Ozet (tum filtreler) ===")
+    print(head.to_string(index=False, float_format=lambda v: f"{v:.3g}"))
+
+    orc = pq[pq["strategy"] == "oracle"]
+    picks = pd.crosstab([orc["corr"], orc["target_sel"]], orc["oracle_pick"], normalize="index")
+    print("\n=== Oracle'in sectigi strateji (sorgularin orani) ===")
+    print(picks.round(2).to_string())
+
+    ch = res[res["strategy"] == "chooser"]
+    if len(ch):
+        print("\n=== Chooser'in sectigi yol ===")
+        print(pd.crosstab([ch["corr"], ch["target_sel"]], ch["path"], normalize="index")
+                .round(2).to_string())
+
+    cv = summ[summ["strategy"].isin(FIXED + ["pg_default", "chooser"])]["lat_cv"]
+    print(f"\nTekrarlar arasi latency CV (medyan): {cv.median():.1%}   (max hucre: {cv.max():.1%})")
+
+    md = ROOT / "results" / f"headline_{args.n}.md"
+    md.write_text(
+        f"# Headline results (n={args.n}, queries qid >= {args.calib})\n\n"
+        + head.to_markdown(index=False, floatfmt=".3g") + "\n\n## Oracle picks\n\n"
+        + picks.round(2).to_markdown() + "\n", encoding="utf-8")
+
+    figdir = ROOT / "paper" / "figs"
+    figdir.mkdir(parents=True, exist_ok=True)
+    plot(summ, figdir)
+    print(f"\nTablolar: results/summary_{args.n}.csv, {md.name}   Figurler: paper/figs/")
+
+
+if __name__ == "__main__":
+    main()

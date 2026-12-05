@@ -1,0 +1,585 @@
+{
+ "exact": {
+  "neg|0.001": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "BitmapAnd",
+   "Bitmap Index Scan[papers_category_idx]",
+   "Bitmap Index Scan[papers_rand_num_idx]"
+  ],
+  "neg|0.003": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "Bitmap Index Scan[papers_category_idx]"
+  ],
+  "neg|0.01": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "Bitmap Index Scan[papers_category_idx]"
+  ],
+  "neg|0.03": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "Bitmap Index Scan[papers_category_idx]"
+  ],
+  "neg|0.1": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "BitmapAnd",
+   "Bitmap Index Scan[papers_category_idx]",
+   "Bitmap Index Scan[papers_rand_num_idx]"
+  ],
+  "neg|0.3": [
+   "Limit",
+   "Gather Merge",
+   "Sort",
+   "Seq Scan"
+  ],
+  "none|0.001": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "Bitmap Index Scan[papers_rand_num_idx]"
+  ],
+  "none|0.003": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "Bitmap Index Scan[papers_rand_num_idx]"
+  ],
+  "none|0.01": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "Bitmap Index Scan[papers_rand_num_idx]"
+  ],
+  "none|0.03": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "Bitmap Index Scan[papers_rand_num_idx]"
+  ],
+  "none|0.1": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "Bitmap Index Scan[papers_rand_num_idx]"
+  ],
+  "none|0.3": [
+   "Limit",
+   "Gather Merge",
+   "Sort",
+   "Seq Scan"
+  ],
+  "none|1.0": [
+   "Limit",
+   "Gather Merge",
+   "Sort",
+   "Seq Scan"
+  ],
+  "pos|0.001": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "Bitmap Index Scan[papers_category_idx]"
+  ],
+  "pos|0.003": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "BitmapAnd",
+   "Bitmap Index Scan[papers_category_idx]",
+   "Bitmap Index Scan[papers_rand_num_idx]"
+  ],
+  "pos|0.01": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "BitmapAnd",
+   "Bitmap Index Scan[papers_category_idx]",
+   "Bitmap Index Scan[papers_rand_num_idx]"
+  ],
+  "pos|0.03": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "BitmapAnd",
+   "Bitmap Index Scan[papers_category_idx]",
+   "Bitmap Index Scan[papers_rand_num_idx]"
+  ],
+  "pos|0.1": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "Bitmap Index Scan[papers_category_idx]"
+  ],
+  "pos|0.3": [
+   "Limit",
+   "Gather Merge",
+   "Sort",
+   "Seq Scan"
+  ]
+ },
+ "hnsw_post": {
+  "neg|0.001": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "neg|0.003": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "neg|0.01": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "neg|0.03": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "neg|0.1": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "neg|0.3": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "none|0.001": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "none|0.003": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "none|0.01": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "none|0.03": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "none|0.1": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "none|0.3": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "none|1.0": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "pos|0.001": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "pos|0.003": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "pos|0.01": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "pos|0.03": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "pos|0.1": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "pos|0.3": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ]
+ },
+ "hnsw_iter": {
+  "neg|0.001": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "neg|0.003": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "neg|0.01": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "neg|0.03": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "neg|0.1": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "neg|0.3": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "none|0.001": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "none|0.003": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "none|0.01": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "none|0.03": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "none|0.1": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "none|0.3": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "none|1.0": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "pos|0.001": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "pos|0.003": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "pos|0.01": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "pos|0.03": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "pos|0.1": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ],
+  "pos|0.3": [
+   "Limit",
+   "Index Scan[papers_hnsw_idx]"
+  ]
+ },
+ "ivf_post": {
+  "neg|0.001": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "neg|0.003": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "neg|0.01": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "neg|0.03": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "neg|0.1": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "neg|0.3": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.001": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.003": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.01": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.03": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.1": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.3": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|1.0": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.001": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.003": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.01": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.03": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.1": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.3": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ]
+ },
+ "ivf_iter": {
+  "neg|0.001": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "neg|0.003": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "neg|0.01": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "neg|0.03": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "neg|0.1": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "neg|0.3": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.001": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.003": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.01": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.03": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.1": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.3": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|1.0": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.001": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.003": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.01": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.03": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.1": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.3": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ]
+ },
+ "pg_default": {
+  "neg|0.001": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "BitmapAnd",
+   "Bitmap Index Scan[papers_category_idx]",
+   "Bitmap Index Scan[papers_rand_num_idx]"
+  ],
+  "neg|0.003": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "neg|0.01": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "neg|0.03": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "neg|0.1": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "neg|0.3": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.001": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "Bitmap Index Scan[papers_rand_num_idx]"
+  ],
+  "none|0.003": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.01": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.03": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.1": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|0.3": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "none|1.0": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.001": [
+   "Limit",
+   "Sort",
+   "Bitmap Heap Scan",
+   "Bitmap Index Scan[papers_category_idx]"
+  ],
+  "pos|0.003": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.01": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.03": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.1": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ],
+  "pos|0.3": [
+   "Limit",
+   "Index Scan[papers_ivf_idx]"
+  ]
+ },
+ "chooser": {
+  "neg|0.001": [
+   "Function Scan"
+  ],
+  "neg|0.003": [
+   "Function Scan"
+  ],
+  "neg|0.01": [
+   "Function Scan"
+  ],
+  "neg|0.03": [
+   "Function Scan"
+  ],
+  "neg|0.1": [
+   "Function Scan"
+  ],
+  "neg|0.3": [
+   "Function Scan"
+  ],
+  "none|0.001": [
+   "Function Scan"
+  ],
+  "none|0.003": [
+   "Function Scan"
+  ],
+  "none|0.01": [
+   "Function Scan"
+  ],
+  "none|0.03": [
+   "Function Scan"
+  ],
+  "none|0.1": [
+   "Function Scan"
+  ],
+  "none|0.3": [
+   "Function Scan"
+  ],
+  "none|1.0": [
+   "Function Scan"
+  ],
+  "pos|0.001": [
+   "Function Scan"
+  ],
+  "pos|0.003": [
+   "Function Scan"
+  ],
+  "pos|0.01": [
+   "Function Scan"
+  ],
+  "pos|0.03": [
+   "Function Scan"
+  ],
+  "pos|0.1": [
+   "Function Scan"
+  ],
+  "pos|0.3": [
+   "Function Scan"
+  ]
+ }
+}
