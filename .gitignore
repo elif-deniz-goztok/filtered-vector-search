@@ -25,3 +25,6 @@ paper/*.log
 *.fls
 *.fdb_latexmk
 *.toc
+
+# Indirilen makale PDFleri (telifli; repoya konmaz)
+docs/*.pdf
