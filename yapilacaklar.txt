@@ -13,18 +13,18 @@ WEEK 1 - Kurulum ve planlama
 WEEK 2 - Veri seti
 [x] 1M embedding'li veri seti oluştur (ör. ürün verisi veya arXiv abstract'ları, açık bir embedding modeliyle)
 [x] Kategorik ve sayısal attribute'lar ekle (ör. kategori, fiyat)
-[~] Veriyi pgvector ve DuckDB'ye yükle; HNSW ve IVFFlat index'lerini kur, build time ve index boyutunu ölç
+[x] Veriyi pgvector ve DuckDB'ye yükle; HNSW ve IVFFlat index'lerini kur, build time ve index boyutunu ölç
 [ ] Literatür taramasına devam
 
 WEEK 3 - Filtreler ve mevcut stratejilerin ölçümü
-[ ] Filtre üreteci: selectivity %0.1'den %100'e, düşük ve yüksek filtre-vektör korelasyonu
-[ ] Mevcut stratejileri ölç: B-tree filtreli exact scan, HNSW + post-filtering, IVFFlat, pgvector iterative scans, partitioned index, DuckDB VSS
-[ ] Metrikler: Recall@10, p50/p99 latency, dönen sonuç sayısı vs. k; tekrarlı koşular ve varyans
+[x] Filtre üreteci: selectivity %0.1'den %100'e, düşük ve yüksek filtre-vektör korelasyonu
+[x] Mevcut stratejileri ölç: B-tree filtreli exact scan, HNSW + post-filtering, IVFFlat, pgvector iterative scans, partitioned index, DuckDB VSS
+[x] Metrikler: Recall@10, p50/p99 latency, dönen sonuç sayısı vs. k; tekrarlı koşular ve varyans
 [ ] Danışman check-in'i (Week 3)
 
 WEEK 4 - Baseline ve Progress Report (hard gate)
 [ ] Yayınlanmış bir makaleden en az bir sonucu reproduce et (~%10 içinde, ya da sapmayı açıkla). Reproduce edilemezse planda belirtilen fallback'e geç
-[ ] Kendi fikrimizin (selectivity tabanlı access path chooser) ilk ölçümleri
+[x] Kendi fikrimizin (selectivity tabanlı access path chooser) ilk ölçümleri
 [ ] Progress report (4 sayfa + referanslar):
     - Giriş + tek cümlelik araştırma sorusu ve beklenen katkı
     - Related work (>=10 makale, gap ile biten)

@@ -4,14 +4,17 @@ figurlerini uretir.
 Kullanim:  python scripts/analyze.py              (1M)
            python scripts/analyze.py --n 10000
 
-Girdi:  results/pg_<n>.parquet
+Girdi:  results/pg_<n>.parquet, varsa results/duckdb_<n>.parquet
 Cikti:  results/summary_<n>.csv     (corr, sel, strateji) basina recall, p50, p99,
                                      n_ret, tekrarlar arasi latency CV
         results/headline_<n>.md      chooser vs oracle vs pg_default vs sabit stratejiler,
                                      oracle/chooser yol secimleri, workload dogrulamasi
         results/dataset_stats_<n>.json   veri seti istatistikleri
         results/workload_summary_<n>.csv (corr, sel) basina actual_sel ve lift
-        paper/figs/recall.pdf, latency.pdf, chooser.pdf  (+ .png)
+        paper/figs/recall.pdf, latency.pdf, chooser.pdf, duckdb.pdf  (+ .png)
+
+DuckDB stratejileri (duck_exact, duck_hnsw) tablolara eklenir ama oracle'a girmez:
+oracle PostgreSQL icindeki secimler arasindan hesaplanir.
 
 Degerlendirme kumesi: chooser'in %1 esigi ilk CALIB sorguda (qid < 20) secildi;
 butun tablo ve figurler geri kalan sorgular (qid >= 20) uzerinden hesaplanir.
@@ -30,19 +33,22 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXED = ["exact", "hnsw_post", "hnsw_iter", "ivf_post", "ivf_iter"]
-ORDER = FIXED + ["pg_default", "chooser_sel", "chooser", "oracle"]
+ORDER = FIXED + ["pg_default", "chooser_sel", "chooser", "oracle", "duck_exact", "duck_hnsw"]
 LABEL = {"exact": "exact", "hnsw_post": "HNSW post-filter", "hnsw_iter": "HNSW iterative",
          "ivf_post": "IVFFlat post-filter", "ivf_iter": "IVFFlat iterative",
          "pg_default": "PostgreSQL default", "chooser_sel": "chooser (selectivity only)",
-         "chooser": "chooser (+ probe)", "oracle": "oracle"}
+         "chooser": "chooser (+ probe)", "oracle": "oracle",
+         "duck_exact": "DuckDB exact", "duck_hnsw": "DuckDB HNSW"}
 # Dogrulanmis kategorik palet (validate_palette.js: light modda tum kontroller PASS).
 # Kontrast uyarisi nedeniyle her seri ayrica marker sekliyle ayrilir.
 COLOR = {"exact": "#257de0", "hnsw_post": "#f47230", "hnsw_iter": "#00b894",
          "ivf_post": "#f2a600", "ivf_iter": "#ee7fac", "pg_default": "#008a17",
-         "chooser_sel": "#ec4647", "chooser": "#6a4ce2", "oracle": "#555555"}
+         "chooser_sel": "#ec4647", "chooser": "#6a4ce2", "oracle": "#555555",
+         # DuckDB: PostgreSQL'deki karsiligiyla ayni renk, kesikli cizgi + bos marker
+         "duck_exact": "#257de0", "duck_hnsw": "#00b894"}
 MARKER = {"exact": "o", "hnsw_post": "s", "hnsw_iter": "^", "ivf_post": "D",
           "ivf_iter": "v", "pg_default": "P", "chooser_sel": "h", "chooser": "*",
-          "oracle": "X"}
+          "oracle": "X", "duck_exact": "o", "duck_hnsw": "^"}
 CORR_TITLE = {"none": "no correlation", "pos": "positive correlation",
               "neg": "negative correlation"}
 RECALL_OK = 0.9
@@ -186,6 +192,44 @@ def plot(summ, figdir):
         fig.savefig(figdir / f"chooser.{ext}", bbox_inches="tight", dpi=200)
     plt.close(fig)
 
+    # DuckDB vs PostgreSQL: ayni tur strateji ayni renk; DuckDB kesikli + bos marker
+    duck = [s for s in ["exact", "chooser", "duck_exact", "duck_hnsw", "hnsw_iter"]
+            if s in summ["strategy"].unique()]
+    if not {"duck_exact", "duck_hnsw"} & set(duck):
+        return
+    fig, axes = plt.subplots(2, len(corrs), figsize=(7.0, 3.6), sharex=True, sharey="row")
+    for j, corr in enumerate(corrs):
+        d = summ[summ["corr"] == corr]
+        for i, (metric, logy) in enumerate([("recall", False), ("p50_ms", True)]):
+            ax = axes[i, j]
+            for s in duck:
+                ds = d[d["strategy"] == s].sort_values("target_sel")
+                is_duck = s.startswith("duck_")
+                ax.plot(ds["target_sel"] * 100, ds[metric], color=COLOR[s], marker=MARKER[s],
+                        markersize=5.5, linewidth=1.6, linestyle="--" if is_duck else "-",
+                        markerfacecolor="white" if is_duck else COLOR[s],
+                        markeredgecolor=COLOR[s] if is_duck else "white",
+                        markeredgewidth=1.2 if is_duck else 0.6,
+                        label=("DuckDB " if is_duck else "PostgreSQL ")
+                        + {"exact": "exact", "duck_exact": "exact", "duck_hnsw": "HNSW",
+                           "hnsw_iter": "HNSW iterative", "chooser": "chooser (+ probe)"}[s])
+            pct_axis(ax)
+            if logy:
+                ax.set_yscale("log")
+            if i == 0:
+                ax.set_title(CORR_TITLE[corr], color="#222222")
+                ax.set_ylim(-0.03, 1.03)
+            else:
+                ax.set_xlabel("filter selectivity (%)")
+    axes[0, 0].set_ylabel("recall@10 (mean)")
+    axes[1, 0].set_ylabel("p50 latency (ms)")
+    h, lab = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, lab, loc="upper center", ncol=len(lab), frameon=False, bbox_to_anchor=(0.5, 1.04))
+    fig.tight_layout()
+    for ext in ("pdf", "png"):
+        fig.savefig(figdir / f"duckdb.{ext}", bbox_inches="tight", dpi=200)
+    plt.close(fig)
+
 
 def dataset_stats(n):
     """Veri seti istatistiklerini (prepare_data'nin ekrana bastiklari) dosyaya yazar."""
@@ -243,6 +287,12 @@ def main():
           f"{res['rep'].nunique()} tekrar, {res['strategy'].nunique()} strateji")
 
     pq = add_oracle(per_query(res))
+    duck_path = ROOT / "results" / f"duckdb_{args.n}.parquet"
+    if duck_path.exists():
+        dres = pd.read_parquet(duck_path)
+        dres = dres[dres["qid"] >= args.calib]
+        pq = pd.concat([pq, per_query(dres)], ignore_index=True)
+        print(f"DuckDB olcumleri eklendi: {sorted(dres['strategy'].unique())}")
     summ = summarize(pq)
     summ.round(4).to_csv(ROOT / "results" / f"summary_{args.n}.csv", index=False)
 

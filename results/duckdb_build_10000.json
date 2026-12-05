@@ -1,0 +1,10 @@
+{
+  "n": 10000,
+  "dim": 384,
+  "duckdb": "2.0.0",
+  "threads": 16,
+  "memory_limit": "12.5 GiB",
+  "vss": "3685131eac",
+  "load_seconds": 0.2,
+  "hnsw_build_seconds": 1.5
+}
