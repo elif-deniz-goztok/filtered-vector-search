@@ -1,0 +1,38 @@
+{
+  "n": 1000000,
+  "dim": 384,
+  "maintenance_work_mem": "3GB",
+  "load": {
+    "seconds": 44.2
+  },
+  "btree_category": {
+    "seconds": 12.3
+  },
+  "btree_year": {
+    "seconds": 0.7
+  },
+  "btree_rand_cat": {
+    "seconds": 0.5
+  },
+  "btree_rand_num": {
+    "seconds": 6.7
+  },
+  "hnsw": {
+    "seconds": 406.6
+  },
+  "ivfflat_lists": 1000,
+  "ivfflat": {
+    "seconds": 222.8
+  },
+  "sizes_mb": {
+    "papers_pkey": 21.4,
+    "papers_category_idx": 6.7,
+    "papers_year_idx": 6.6,
+    "papers_rand_cat_idx": 6.7,
+    "papers_rand_num_idx": 21.5,
+    "papers_hnsw_idx": 1953.0,
+    "papers_ivf_idx": 1567.2,
+    "heap": 1562.5,
+    "total": 5146.1
+  }
+}

@@ -1,3 +1,9 @@
 duckdb>=1.1
 psycopg[binary]>=3.2
 numpy>=1.26
+pgvector>=0.3
+pandas>=2.2
+pyarrow>=16
+huggingface_hub>=0.24
+# torch'u CUDA'li olarak ONCE ayri kurun (README), yoksa CPU surumu gelir
+sentence-transformers>=3.0
