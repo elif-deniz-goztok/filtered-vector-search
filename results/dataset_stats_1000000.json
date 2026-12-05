@@ -1,0 +1,14 @@
+{
+  "rows": 1000000,
+  "categories": 171,
+  "largest_category": [
+    "cs.CV",
+    0.0509
+  ],
+  "smallest_category_share": 1e-06,
+  "categories_under_0.1pct": 49,
+  "year_min": 1988,
+  "year_max": 2026,
+  "text_chars_mean": 1091.2,
+  "text_chars_median": 1076.0
+}

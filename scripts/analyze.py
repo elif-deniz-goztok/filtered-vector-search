@@ -7,7 +7,10 @@ Kullanim:  python scripts/analyze.py              (1M)
 Girdi:  results/pg_<n>.parquet
 Cikti:  results/summary_<n>.csv     (corr, sel, strateji) basina recall, p50, p99,
                                      n_ret, tekrarlar arasi latency CV
-        results/headline_<n>.md      chooser vs oracle vs pg_default vs sabit stratejiler
+        results/headline_<n>.md      chooser vs oracle vs pg_default vs sabit stratejiler,
+                                     oracle/chooser yol secimleri, workload dogrulamasi
+        results/dataset_stats_<n>.json   veri seti istatistikleri
+        results/workload_summary_<n>.csv (corr, sel) basina actual_sel ve lift
         paper/figs/recall.pdf, latency.pdf, chooser.pdf  (+ .png)
 
 Degerlendirme kumesi: chooser'in %1 esigi ilk CALIB sorguda (qid < 20) secildi;
@@ -184,6 +187,50 @@ def plot(summ, figdir):
     plt.close(fig)
 
 
+def dataset_stats(n):
+    """Veri seti istatistiklerini (prepare_data'nin ekrana bastiklari) dosyaya yazar."""
+    import json
+    import pyarrow.compute as pc
+    import pyarrow.parquet as pq
+
+    out = ROOT / "results" / f"dataset_stats_{n}.json"
+    if out.exists():
+        return json.loads(out.read_text())
+    src = ROOT / "data" / f"arxiv_{n}.parquet"
+    if not src.exists():
+        return None
+    t = pq.read_table(src, columns=["category", "year", "text"])
+    shares = pd.Series(t.column("category").to_pandas()).value_counts(normalize=True)
+    lens = pc.utf8_length(t.column("text"))
+    stats = {
+        "rows": t.num_rows,
+        "categories": int(shares.size),
+        "largest_category": [shares.index[0], round(float(shares.iloc[0]), 4)],
+        "smallest_category_share": float(shares.iloc[-1]),
+        "categories_under_0.1pct": int((shares < 0.001).sum()),
+        "year_min": int(pc.min(t.column("year")).as_py()),
+        "year_max": int(pc.max(t.column("year")).as_py()),
+        "text_chars_mean": round(float(pc.mean(lens).as_py()), 1),
+        "text_chars_median": float(np.median(lens.to_numpy())),
+    }
+    out.write_text(json.dumps(stats, indent=2))
+    return stats
+
+
+def workload_summary(n):
+    """gen_workload'un ekrana bastigi dogrulama tablosu (actual_sel, lift)."""
+    src = ROOT / "data" / f"workload_{n}.parquet"
+    if not src.exists():
+        return None
+    wl = pd.read_parquet(src, columns=["corr", "target_sel", "actual_sel", "lift"])
+    ws = (wl.groupby(["corr", "target_sel"])
+            .agg(actual_sel=("actual_sel", "median"), lift_mean=("lift", "mean"),
+                 lift_median=("lift", "median"), queries=("lift", "size"))
+            .round(4))
+    ws.to_csv(ROOT / "results" / f"workload_summary_{n}.csv")
+    return ws
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=1_000_000)
@@ -209,26 +256,41 @@ def main():
     print("\n=== Oracle'in sectigi strateji (sorgularin orani) ===")
     print(picks.round(2).to_string())
 
+    path_tables = {}
     for name in ("chooser_sel", "chooser"):
         ch = res[res["strategy"] == name]
         if len(ch):
+            t = pd.crosstab([ch["corr"], ch["target_sel"]], ch["path"], normalize="index").round(2)
+            path_tables[name] = t
             print(f"\n=== {LABEL[name]}: secilen yol ===")
-            print(pd.crosstab([ch["corr"], ch["target_sel"]], ch["path"], normalize="index")
-                    .round(2).to_string())
+            print(t.to_string())
 
     cv = summ[summ["strategy"] != "oracle"]["lat_cv"]
     print(f"\nTekrarlar arasi latency CV (medyan): {cv.median():.1%}   (max hucre: {cv.max():.1%})")
 
+    stats = dataset_stats(args.n)
+    ws = workload_summary(args.n)
+
     md = ROOT / "results" / f"headline_{args.n}.md"
-    md.write_text(
-        f"# Headline results (n={args.n}, queries qid >= {args.calib})\n\n"
-        + head.to_markdown(index=False, floatfmt=".3g") + "\n\n## Oracle picks\n\n"
-        + picks.round(2).to_markdown() + "\n", encoding="utf-8")
+    parts = [f"# Headline results (n={args.n}, queries qid >= {args.calib})\n",
+             head.to_markdown(index=False, floatfmt=".3g"),
+             "\n## Oracle picks (share of queries)\n", picks.round(2).to_markdown()]
+    for name, t in path_tables.items():
+        parts += [f"\n## {LABEL[name]}: chosen path (share of measurements)\n", t.to_markdown()]
+    parts += [f"\nLatency CV across repetitions: median {cv.median():.1%}, max cell {cv.max():.1%}\n"]
+    if ws is not None:
+        parts += ["\n## Workload validation (all queries)\n", ws.to_markdown()]
+    if stats is not None:
+        parts += ["\n## Dataset\n"] + [f"- {k}: {v}" for k, v in stats.items()]
+    md.write_text("\n".join(parts) + "\n", encoding="utf-8")
+    if stats is not None:
+        print(f"\nVeri seti: {stats}")
 
     figdir = ROOT / "paper" / "figs"
     figdir.mkdir(parents=True, exist_ok=True)
     plot(summ, figdir)
-    print(f"\nTablolar: results/summary_{args.n}.csv, {md.name}   Figurler: paper/figs/")
+    print(f"\nTablolar: results/ (summary, headline, dataset_stats, workload_summary)"
+          f"   Figurler: paper/figs/")
 
 
 if __name__ == "__main__":

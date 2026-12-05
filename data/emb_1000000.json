@@ -1,0 +1,15 @@
+{
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dim": 384,
+  "n": 1000000,
+  "max_seq_length": 256,
+  "precision": "fp16 inference, float32 storage",
+  "normalized": true,
+  "seconds": 588.4,
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "norm_check_min_max": [
+    0.9995179772377014,
+    1.0004864931106567
+  ]
+}

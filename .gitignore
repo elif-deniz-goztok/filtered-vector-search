@@ -5,11 +5,19 @@ __pycache__/
 venv/
 
 # Veri ve buyuk dosyalar (script ile yeniden uretilir)
-data/
+data/*
 *.parquet
 *.npy
 *.duckdb
 *.duckdb.wal
+
+# Istisnalar: kucuk ama yeniden uretmesi pahali dosyalar repoya girer
+#   sorgu vektorleri + workload/ground truth (~2 MB): uretmek 2.7 GB indirme ister
+#   ham olcumler (~2 MB): uretmek ~1 saat surer
+!data/queries_1000000.npy
+!data/workload_1000000.parquet
+!data/emb_1000000.json
+!results/*.parquet
 
 # LaTeX ciktilari
 *.aux
