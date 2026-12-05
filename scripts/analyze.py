@@ -27,17 +27,19 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXED = ["exact", "hnsw_post", "hnsw_iter", "ivf_post", "ivf_iter"]
-ORDER = FIXED + ["pg_default", "chooser", "oracle"]
+ORDER = FIXED + ["pg_default", "chooser_sel", "chooser", "oracle"]
 LABEL = {"exact": "exact", "hnsw_post": "HNSW post-filter", "hnsw_iter": "HNSW iterative",
          "ivf_post": "IVFFlat post-filter", "ivf_iter": "IVFFlat iterative",
-         "pg_default": "PostgreSQL default", "chooser": "chooser", "oracle": "oracle"}
+         "pg_default": "PostgreSQL default", "chooser_sel": "chooser (selectivity only)",
+         "chooser": "chooser (+ probe)", "oracle": "oracle"}
 # Dogrulanmis kategorik palet (validate_palette.js: light modda tum kontroller PASS).
 # Kontrast uyarisi nedeniyle her seri ayrica marker sekliyle ayrilir.
 COLOR = {"exact": "#257de0", "hnsw_post": "#f47230", "hnsw_iter": "#00b894",
          "ivf_post": "#f2a600", "ivf_iter": "#ee7fac", "pg_default": "#008a17",
-         "chooser": "#6a4ce2", "oracle": "#555555"}
+         "chooser_sel": "#ec4647", "chooser": "#6a4ce2", "oracle": "#555555"}
 MARKER = {"exact": "o", "hnsw_post": "s", "hnsw_iter": "^", "ivf_post": "D",
-          "ivf_iter": "v", "pg_default": "P", "chooser": "*", "oracle": "X"}
+          "ivf_iter": "v", "pg_default": "P", "chooser_sel": "h", "chooser": "*",
+          "oracle": "X"}
 CORR_TITLE = {"none": "no correlation", "pos": "positive correlation",
               "neg": "negative correlation"}
 RECALL_OK = 0.9
@@ -146,12 +148,13 @@ def plot(summ, figdir):
             fig.savefig(figdir / f"{fname}.{ext}", bbox_inches="tight", dpi=200)
         plt.close(fig)
 
-    all_s = FIXED + ["pg_default", "chooser"]
+    all_s = FIXED + ["pg_default", "chooser"]  # chooser_sel sadece chooser figurunde
     panel_fig("recall", all_s, "recall@10 (mean)", "recall", logy=False)
     panel_fig("p50_ms", all_s, "p50 latency (ms)", "latency", logy=True)
 
     # Chooser figuru: ust satir recall, alt satir latency; sadece 3 seri
-    three = ["pg_default", "chooser", "oracle"]
+    three = [s for s in ["pg_default", "chooser_sel", "chooser", "oracle"]
+             if s in summ["strategy"].unique()]
     fig, axes = plt.subplots(2, len(corrs), figsize=(7.0, 3.6), sharex=True, sharey="row")
     for j, corr in enumerate(corrs):
         d = summ[summ["corr"] == corr]
@@ -174,7 +177,7 @@ def plot(summ, figdir):
     axes[0, 0].set_ylabel("recall@10 (mean)")
     axes[1, 0].set_ylabel("p50 latency (ms)")
     h, lab = axes[0, 0].get_legend_handles_labels()
-    fig.legend(h, lab, loc="upper center", ncol=3, frameon=False, bbox_to_anchor=(0.5, 1.04))
+    fig.legend(h, lab, loc="upper center", ncol=len(lab), frameon=False, bbox_to_anchor=(0.5, 1.04))
     fig.tight_layout()
     for ext in ("pdf", "png"):
         fig.savefig(figdir / f"chooser.{ext}", bbox_inches="tight", dpi=200)
@@ -206,13 +209,14 @@ def main():
     print("\n=== Oracle'in sectigi strateji (sorgularin orani) ===")
     print(picks.round(2).to_string())
 
-    ch = res[res["strategy"] == "chooser"]
-    if len(ch):
-        print("\n=== Chooser'in sectigi yol ===")
-        print(pd.crosstab([ch["corr"], ch["target_sel"]], ch["path"], normalize="index")
-                .round(2).to_string())
+    for name in ("chooser_sel", "chooser"):
+        ch = res[res["strategy"] == name]
+        if len(ch):
+            print(f"\n=== {LABEL[name]}: secilen yol ===")
+            print(pd.crosstab([ch["corr"], ch["target_sel"]], ch["path"], normalize="index")
+                    .round(2).to_string())
 
-    cv = summ[summ["strategy"].isin(FIXED + ["pg_default", "chooser"])]["lat_cv"]
+    cv = summ[summ["strategy"] != "oracle"]["lat_cv"]
     print(f"\nTekrarlar arasi latency CV (medyan): {cv.median():.1%}   (max hucre: {cv.max():.1%})")
 
     md = ROOT / "results" / f"headline_{args.n}.md"

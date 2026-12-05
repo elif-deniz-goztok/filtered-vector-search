@@ -29,9 +29,14 @@ Stratejiler (hepsi ayni SQL: WHERE <filtre> ORDER BY embedding <=> q LIMIT k):
   pg_default  Hicbir sey zorlanmaz: tum index'ler var, pgvector varsayilanlari
               (ef_search=40, probes=1, iterative kapali). Planner kendi secer.
               Chooser'in yenmesi gereken referans.
-  chooser     db/chooser.sql'deki filtered_knn(): planner'in selectivity tahmini
-              < %1 ise exact, degilse HNSW + iterative scan; k'dan az sonuc donerse
-              exact'e fallback. HNSW ve B-tree index'leri var (IVFFlat gizli).
+  chooser_sel db/chooser.sql'deki filtered_knn(probe=false): planner'in selectivity
+              tahmini < %1 ise exact, degilse HNSW + iterative scan; k'dan az sonuc
+              donerse exact'e fallback. HNSW ve B-tree index'leri var (IVFFlat gizli).
+  chooser     filtered_knn(probe=true): ayrica filtresiz en yakin 100 komsudan
+              kacinin filtreyi gectigine bakarak correlation'i tahmin eder.
+
+Sadece bazi stratejiler calistirilirsa (--strategies), results/pg_<n>.parquet
+icindeki diger stratejilerin olcumleri korunur; yalnizca calistirilanlar yenilenir.
 
 Bir stratejinin index'leri bir transaction icinde DROP INDEX ile gizlenir ve
 transaction sonunda ROLLBACK edilir; veritabaninda kalici degisiklik olmaz.
@@ -67,7 +72,8 @@ STRATEGIES = {
     "ivf_iter": dict(drop=["hnsw"], gucs={**FORCE_INDEX, "ivfflat.probes": "10",
                                           "ivfflat.iterative_scan": "relaxed_order"}),
     "pg_default": dict(drop=[], gucs={}),
-    "chooser": dict(drop=["ivf"], gucs={}, func=True),
+    "chooser_sel": dict(drop=["ivf"], gucs={}, func=True, probe=False),
+    "chooser": dict(drop=["ivf"], gucs={}, func=True, probe=True),
 }
 CHOOSER_THRESHOLD = 0.01  # q<20 denemesindeki exact / hnsw_iter kesisim noktasindan
 
@@ -131,8 +137,8 @@ def main():
                 def query_for(i):
                     q, pred = Q[wl.at[i, "qid"]], wl.at[i, "where_sql"]
                     if cfg.get("func"):
-                        return ("SELECT id, dist, path FROM filtered_knn(%s, %s, %s, %s)",
-                                (pred, q, args.k, CHOOSER_THRESHOLD))
+                        return ("SELECT id, dist, path FROM filtered_knn(%s, %s, %s, %s, %s)",
+                                (pred, q, args.k, CHOOSER_THRESHOLD, cfg["probe"]))
                     return (f"SELECT id, (embedding <=> %s)::float8, NULL::text "
                             f"FROM papers WHERE {pred} "
                             f"ORDER BY embedding <=> %s LIMIT {args.k}", (q, q))
@@ -181,9 +187,16 @@ def main():
                                       "latency_ms", "n_ret", "recall", "timeout", "path",
                                       "ids", "dists"])
     out = ROOT / "results" / f"pg_{args.n}.parquet"
+    plans_path = ROOT / "results" / f"pg_plans_{args.n}.json"
     out.parent.mkdir(exist_ok=True)
+    if out.exists():  # calistirilmayan stratejilerin onceki olcumlerini koru
+        old = pd.read_parquet(out)
+        res = pd.concat([old[~old["strategy"].isin(args.strategies)], res], ignore_index=True)
+    if plans_path.exists():
+        plans = {**json.loads(plans_path.read_text()), **plans}
     res.to_parquet(out, index=False)
-    (ROOT / "results" / f"pg_plans_{args.n}.json").write_text(json.dumps(plans, indent=1))
+    plans_path.write_text(json.dumps(plans, indent=1))
+    res = res[res["strategy"].isin(args.strategies)]  # ozet sadece bu calistirma icin
 
     # Ozet: tekrarlar uzerinden sorgu basina medyan latency, sonra sorgular uzerinden
     per_q = (res.groupby(["strategy", "corr", "target_sel", "qid"])
@@ -198,11 +211,12 @@ def main():
         t = summ.loc[corr]
         cell = (t["recall"].map("{:.2f}".format) + " / " + t["p50"].map("{:.1f}".format))
         print(cell.unstack("strategy").to_string())
-    ch = res[res["strategy"] == "chooser"]
-    if len(ch):
-        print("\n--- chooser: secilen yol (olcumlerin orani) ---")
-        print(pd.crosstab([ch["corr"], ch["target_sel"]], ch["path"], normalize="index")
-                .round(2).to_string())
+    for name in ("chooser_sel", "chooser"):
+        ch = res[res["strategy"] == name]
+        if len(ch):
+            print(f"\n--- {name}: secilen yol (olcumlerin orani) ---")
+            print(pd.crosstab([ch["corr"], ch["target_sel"]], ch["path"], normalize="index")
+                    .round(2).to_string())
     print(f"\nTimeout: {int(res['timeout'].sum())} olcum")
     print(f"Sonuclar: {out}")
 
