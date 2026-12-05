@@ -581,5 +581,64 @@
   "pos|0.3": [
    "Function Scan"
   ]
+ },
+ "chooser_sel": {
+  "neg|0.001": [
+   "Function Scan"
+  ],
+  "neg|0.003": [
+   "Function Scan"
+  ],
+  "neg|0.01": [
+   "Function Scan"
+  ],
+  "neg|0.03": [
+   "Function Scan"
+  ],
+  "neg|0.1": [
+   "Function Scan"
+  ],
+  "neg|0.3": [
+   "Function Scan"
+  ],
+  "none|0.001": [
+   "Function Scan"
+  ],
+  "none|0.003": [
+   "Function Scan"
+  ],
+  "none|0.01": [
+   "Function Scan"
+  ],
+  "none|0.03": [
+   "Function Scan"
+  ],
+  "none|0.1": [
+   "Function Scan"
+  ],
+  "none|0.3": [
+   "Function Scan"
+  ],
+  "none|1.0": [
+   "Function Scan"
+  ],
+  "pos|0.001": [
+   "Function Scan"
+  ],
+  "pos|0.003": [
+   "Function Scan"
+  ],
+  "pos|0.01": [
+   "Function Scan"
+  ],
+  "pos|0.03": [
+   "Function Scan"
+  ],
+  "pos|0.1": [
+   "Function Scan"
+  ],
+  "pos|0.3": [
+   "Function Scan"
+  ]
  }
 }
