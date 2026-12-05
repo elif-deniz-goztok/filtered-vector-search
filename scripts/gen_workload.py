@@ -94,6 +94,11 @@ def main():
                          columns=["arxiv_id", "category", "rand_num"]).to_pandas()
     print("1/4 Embedding'ler bellege aliniyor...")
     emb = np.load(ROOT / "data" / f"emb_{args.n}.npy")
+    # embed.py normalizasyonu fp16'da yaptigi icin normlar 1'den ~5e-4 sapabiliyor.
+    # pgvector'un cosine mesafesi normu yok saydigi icin burada float32'de yeniden
+    # normalize ederiz: boylece ground truth siralamasi ve benzerlikleri pgvector'un
+    # hesapladigi cosine ile birebir ayni olur.
+    emb /= np.linalg.norm(emb, axis=1, keepdims=True)
     n = len(emb)
     cat = meta["category"].to_numpy()
     rnum = meta["rand_num"].to_numpy()
@@ -102,6 +107,7 @@ def main():
     print("2/4 Held-out sorgular seciliyor ve embed ediliyor...")
     texts, qids_arxiv = heldout_texts(set(meta["arxiv_id"]), args.q, args.seed)
     Q = embed(texts)
+    Q /= np.linalg.norm(Q, axis=1, keepdims=True)
     np.save(ROOT / "data" / f"queries_{n}.npy", Q)
 
     print("3/4 Kategori merkezleri...")

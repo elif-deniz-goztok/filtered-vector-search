@@ -9,7 +9,9 @@ Kullanim:  docker compose up -d
 Girdi:  papers tablosu (load_pg.py), data/queries_<n>.npy, data/workload_<n>.parquet
 Cikti:  results/pg_<n>.parquet     her satir bir olcum:
           strategy, qid, corr, target_sel, rep, latency_ms, n_ret, recall, timeout,
-          path (sadece chooser: exact / hnsw_iter / fallback_exact)
+          path (sadece chooser: exact / hnsw_iter / fallback_exact),
+          ids, dists (donen sonuclar; recall gerekirse olcum tekrarlanmadan
+          yeniden hesaplanabilsin diye)
         results/pg_plans_<n>.json  strateji x (corr, sel) icin EXPLAIN plan dugumleri
 
 Recall@k (tie'lara dayanikli, ANN-Benchmarks tanimi): donen bir sonuc, mesafesi
@@ -121,7 +123,7 @@ def main():
             t_strat = time.time()
             with conn.transaction(force_rollback=True):
                 for idx in cfg["drop"]:
-                    cur.execute(f"DROP INDEX papers_{idx}_idx")
+                    cur.execute(f"DROP INDEX IF EXISTS papers_{idx}_idx")
                 for k, v in cfg["gucs"].items():
                     cur.execute(f"SET LOCAL {k} = '{v}'")
                 cur.execute(f"SET LOCAL statement_timeout = '{args.timeout}s'")
@@ -170,11 +172,14 @@ def main():
                         path = res_rows[0][2] if res_rows else None
                         rows.append((strat, int(wl.at[i, "qid"]), wl.at[i, "corr"],
                                      float(wl.at[i, "target_sel"]), rep, ms, len(res_rows),
-                                     rec, timeout, path))
+                                     rec, timeout, path,
+                                     [int(r[0]) for r in res_rows],
+                                     [float(r[1]) for r in res_rows]))
                     print(f"  tekrar {rep+1}/{args.reps} bitti  ({time.time()-t_strat:.0f} sn)")
 
     res = pd.DataFrame(rows, columns=["strategy", "qid", "corr", "target_sel", "rep",
-                                      "latency_ms", "n_ret", "recall", "timeout", "path"])
+                                      "latency_ms", "n_ret", "recall", "timeout", "path",
+                                      "ids", "dists"])
     out = ROOT / "results" / f"pg_{args.n}.parquet"
     out.parent.mkdir(exist_ok=True)
     res.to_parquet(out, index=False)

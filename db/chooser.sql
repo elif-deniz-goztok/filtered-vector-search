@@ -46,7 +46,12 @@ BEGIN
                          FROM unnest(ids, dists) AS u(i, d);
             RETURN;
         END IF;
-        -- k'dan az sonuc: index filtreyle uyusmuyor -> exact'e dus
+        -- k'dan az sonuc: index filtreyle uyusmuyor -> exact'e dus.
+        -- HNSW icin kapatilan planner ayarlari once geri acilir; yoksa exact kotu
+        -- bir planla (sort ve bitmap scan kapali) calisir.
+        PERFORM set_config('enable_seqscan', 'on', true);
+        PERFORM set_config('enable_bitmapscan', 'on', true);
+        PERFORM set_config('enable_sort', 'on', true);
         RETURN QUERY EXECUTE format(
             'SELECT p.id, (p.embedding <=> $1)::double precision, ''fallback_exact''::text
              FROM papers p WHERE %s ORDER BY (p.embedding <=> $1) + 0 LIMIT $2', pred)

@@ -61,7 +61,10 @@ def main():
             convert_to_numpy=True,
             show_progress_bar=False,
         )
-        out[s : s + len(e)] = e.astype(np.float32)
+        e = e.astype(np.float32)
+        # fp16'da yapilan normalizasyon normlari ~5e-4 saptirir; float32'de tekrarla
+        e /= np.linalg.norm(e, axis=1, keepdims=True)
+        out[s : s + len(e)] = e
         done = s + len(e)
         el = time.time() - t0
         print(f"  {done:>9,}/{n:,}  {done/el:,.0f} metin/sn  kalan ~{(n-done)/(done/el)/60:.1f} dk")
