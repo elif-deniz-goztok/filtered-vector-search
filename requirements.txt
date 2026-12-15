@@ -9,3 +9,5 @@ huggingface_hub>=0.24
 sentence-transformers>=3.0
 matplotlib>=3.8
 tabulate>=0.9
+scipy>=1.11
+h5py>=3.10
