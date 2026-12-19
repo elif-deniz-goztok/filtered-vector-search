@@ -1,0 +1,229 @@
+{
+ "io": {
+  "total_bytes_read": 1557659648,
+  "total_bytes_written": 0
+ },
+ "operator": [
+  {
+   "extra_info": {},
+   "intermediate_rows": 0,
+   "intermediate_size_bytes": 0,
+   "timing": 7.9e-06,
+   "type": "RESULT_COLLECTOR",
+   "children": [
+    {
+     "extra_info": {
+      "Order By": "d ASC",
+      "Estimated Cardinality": "1000000"
+     },
+     "intermediate_rows": 10,
+     "intermediate_size_bytes": 80,
+     "timing": 0.0046410999999999996,
+     "type": "ORDER_BY",
+     "children": [
+      {
+       "extra_info": {
+        "Projections": [
+         "id",
+         "d"
+        ],
+        "Estimated Cardinality": "1000000"
+       },
+       "intermediate_rows": 10,
+       "intermediate_size_bytes": 80,
+       "timing": 0.0001068,
+       "type": "PROJECTION",
+       "children": [
+        {
+         "extra_info": {
+          "Join Type": "SEMI",
+          "Conditions": "rowid = rowid",
+          "Estimated Cardinality": "1000000"
+         },
+         "intermediate_rows": 10,
+         "intermediate_size_bytes": 15400,
+         "timing": 0.0048034,
+         "type": "HASH_JOIN",
+         "children": [
+          {
+           "extra_info": {
+            "Table": "vec_1000000.main.papers",
+            "Type": "Sequential Scan",
+            "Projections": [
+             "id",
+             "embedding"
+            ],
+            "Filters": [
+             "optional: optional: (category IN ('cs.OH', 'q-fin.RM'))",
+             "optional: (rand_num <= 815.7100219726562)"
+            ],
+            "Dynamic Filters": "(optional: (rowid IN (122662, 174097, 233422, 267626, 601203, 615887, 656740, 709656, 819275, 873097)) AND optional: rowid IN PRF(rowid))",
+            "Estimated Cardinality": "1000000"
+           },
+           "intermediate_rows": 10,
+           "intermediate_size_bytes": 15480,
+           "row_groups_scanned": 6,
+           "rows_scanned": 737280,
+           "timing": 0.0044427,
+           "total_row_groups_to_scan": 11,
+           "type": "TABLE_SCAN"
+          },
+          {
+           "extra_info": {
+            "Top": "10",
+            "Order By": "d ASC",
+            "Estimated Cardinality": "10"
+           },
+           "intermediate_rows": 10,
+           "intermediate_size_bytes": 120,
+           "timing": 0.0040961999999999995,
+           "type": "TOP_N",
+           "children": [
+            {
+             "extra_info": {
+              "Projections": [
+               "d",
+               "rowid"
+              ],
+              "Estimated Cardinality": "40000"
+             },
+             "intermediate_rows": 1000,
+             "intermediate_size_bytes": 12000,
+             "timing": 0.0067491999999999995,
+             "type": "PROJECTION",
+             "children": [
+              {
+               "extra_info": {
+                "Projections": [
+                 "#1",
+                 "#2"
+                ],
+                "Estimated Cardinality": "40000"
+               },
+               "intermediate_rows": 1000,
+               "intermediate_size_bytes": 1544000,
+               "timing": 0.0007977,
+               "type": "PROJECTION",
+               "children": [
+                {
+                 "extra_info": {
+                  "Expression": "((category = 'cs.OH') OR (category = 'q-fin.RM'))",
+                  "Estimated Cardinality": "40000"
+                 },
+                 "intermediate_rows": 1000,
+                 "intermediate_size_bytes": 1671360,
+                 "timing": 0.023221200000000004,
+                 "type": "FILTER",
+                 "children": [
+                  {
+                   "extra_info": {
+                    "Table": "vec_1000000.main.papers",
+                    "Type": "Sequential Scan",
+                    "Projections": [
+                     "category",
+                     "embedding"
+                    ],
+                    "Filters": [
+                     "optional: (category IN ('cs.OH', 'q-fin.RM'))",
+                     "(rand_num <= 815.7100219726562)"
+                    ],
+                    "Estimated Cardinality": "200000"
+                   },
+                   "intermediate_rows": 816086,
+                   "intermediate_size_bytes": 1273219088,
+                   "row_groups_scanned": 11,
+                   "rows_scanned": 1000000,
+                   "timing": 27.205448399999998,
+                   "total_row_groups_to_scan": 11,
+                   "type": "TABLE_SCAN"
+                  }
+                 ]
+                }
+               ]
+              }
+             ]
+            }
+           ]
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "optimizer": {
+  "aggregate_function_rewriter": 8.1e-06,
+  "aggregate_reuse": 6.8e-06,
+  "build_side_probe_side": 4e-06,
+  "column_lifetime": 1.54e-05,
+  "common_aggregate": 1.5e-06,
+  "common_subexpressions": 0.0008077,
+  "common_subplan": 1.26e-05,
+  "cte_filter_pusher": 1.2e-06,
+  "cte_inlining": 8e-07,
+  "deliminator": 1.2e-06,
+  "duplicate_groups": 4.8e-06,
+  "empty_result_pullup": 4e-07,
+  "expression_rewriter": 0.0003494,
+  "extension": 4.19e-05,
+  "filter_pullup": 1.2e-06,
+  "filter_pushdown": 0.0003096,
+  "grouping_sets": 1.6e-06,
+  "in_clause": 8.5e-06,
+  "join_elimination": 4.2e-06,
+  "join_filter_pushdown": 0.0006885,
+  "join_order": 0.0018798,
+  "late_materialization": 0.0001084,
+  "limit_pushdown": 5e-07,
+  "outer_join_simplification": 7.2e-06,
+  "partial_aggregate_pushdown": 2.9e-06,
+  "partitioned_execution": 2.7e-06,
+  "projection_placement": 9.4e-06,
+  "projection_pullup": 8.7e-06,
+  "redundant_order_keys": 3.3e-06,
+  "regex_range": 7e-07,
+  "reorder_filter": 9.5e-06,
+  "row_group_pruner": 1e-05,
+  "row_number_rewriter": 9e-07,
+  "sampling_pushdown": 5e-07,
+  "scalar_fn_pushdown": 9e-07,
+  "statistics_propagation": 0.0015176,
+  "top_n": 7.3e-06,
+  "top_n_window_elimination": 4.7e-06,
+  "total_time": 0.0060164,
+  "type_pushdown": 1.5e-06,
+  "unnest_rewriter": 1.8e-06,
+  "unused_columns": 6.04e-05,
+  "window_self_join": 7e-07
+ },
+ "physical_planner": {
+  "column_binding": 9.9e-06,
+  "create_plan": 0.0010469,
+  "resolve_types": 2.6e-06,
+  "total_time": 0.0010707
+ },
+ "planner": {
+  "binding_time": 0.0029208,
+  "total_time": 0.0030064
+ },
+ "query": {
+  "cpu_time": 27.254314599999997,
+  "sql": "SELECT id, array_cosine_distance(embedding, $q::FLOAT[384]) AS d FROM papers WHERE category IN ('cs.OH', 'q-fin.RM') AND rand_num <= 815.7100219726562 ORDER BY array_cosine_distance(embedding, $q::FLOAT[384]) LIMIT 10",
+  "total_intermediate_rows": 819136,
+  "total_intermediate_size_bytes": 1276477608,
+  "total_row_groups_scanned": 17,
+  "total_row_groups_to_scan": 22,
+  "total_rows_scanned": 1737280,
+  "total_time": 3.4951338
+ },
+ "system": {
+  "blocked_thread_time": 0.068964,
+  "peak_buffer_memory": 1617821360,
+  "peak_streaming_buffer_size": 80,
+  "peak_temp_dir_size": 0,
+  "total_memory_allocated": 5242880
+ }
+}

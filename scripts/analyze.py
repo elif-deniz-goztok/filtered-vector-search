@@ -3,6 +3,8 @@ figurlerini uretir.
 
 Kullanim:  python scripts/analyze.py              (1M)
            python scripts/analyze.py --n 10000
+           python scripts/analyze.py --tag year      (range-filter workload: pg_year_<n>.parquet,
+                                                       ciktilar ve figurler "_year" ekiyle)
 
 Girdi:  results/pg_<n>.parquet, varsa results/duckdb_<n>.parquet
 Cikti:  results/summary_<n>.csv     (corr, sel, strateji) basina recall, p50, p99,
@@ -33,24 +35,29 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXED = ["exact", "hnsw_post", "hnsw_iter", "ivf_post", "ivf_iter"]
-ORDER = FIXED + ["pg_default", "chooser_sel", "chooser", "oracle", "duck_exact", "duck_hnsw"]
+ORDER = FIXED + ["pg_default", "chooser_sel", "chooser", "chooser_reuse", "oracle",
+                 "duck_exact", "duck_hnsw"]
 LABEL = {"exact": "exact", "hnsw_post": "HNSW post-filter", "hnsw_iter": "HNSW iterative",
          "ivf_post": "IVFFlat post-filter", "ivf_iter": "IVFFlat iterative",
          "pg_default": "PostgreSQL default", "chooser_sel": "chooser (selectivity only)",
-         "chooser": "chooser (+ probe)", "oracle": "oracle",
+         "chooser": "chooser (+ probe)", "chooser_reuse": "chooser (+ probe reuse)",
+         "oracle": "oracle",
          "duck_exact": "DuckDB exact", "duck_hnsw": "DuckDB HNSW"}
 # Dogrulanmis kategorik palet (validate_palette.js: light modda tum kontroller PASS).
 # Kontrast uyarisi nedeniyle her seri ayrica marker sekliyle ayrilir.
 COLOR = {"exact": "#257de0", "hnsw_post": "#f47230", "hnsw_iter": "#00b894",
          "ivf_post": "#f2a600", "ivf_iter": "#ee7fac", "pg_default": "#008a17",
-         "chooser_sel": "#ec4647", "chooser": "#6a4ce2", "oracle": "#555555",
+         "chooser_sel": "#ec4647", "chooser": "#b9a6f5", "chooser_reuse": "#6a4ce2",
+         "oracle": "#555555",
          # DuckDB: PostgreSQL'deki karsiligiyla ayni renk, kesikli cizgi + bos marker
          "duck_exact": "#257de0", "duck_hnsw": "#00b894"}
 MARKER = {"exact": "o", "hnsw_post": "s", "hnsw_iter": "^", "ivf_post": "D",
-          "ivf_iter": "v", "pg_default": "P", "chooser_sel": "h", "chooser": "*",
+          "ivf_iter": "v", "pg_default": "P", "chooser_sel": "h", "chooser": "p",
+          "chooser_reuse": "*",
           "oracle": "X", "duck_exact": "o", "duck_hnsw": "^"}
 CORR_TITLE = {"none": "no correlation", "pos": "positive correlation",
               "neg": "negative correlation"}
+CORR_TITLE_YEAR = {"pos": "year window near the query", "neg": "year window far from the query"}
 RECALL_OK = 0.9
 
 
@@ -103,7 +110,8 @@ def headline(pq, summ):
     return pd.DataFrame(rows)
 
 
-def plot(summ, figdir):
+def plot(summ, figdir, sfx="", titles=None):
+    titles = titles or CORR_TITLE
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -134,7 +142,7 @@ def plot(summ, figdir):
                 ds = d[d["strategy"] == s].sort_values("target_sel")
                 if ds.empty:
                     continue
-                main = s in ("chooser", "oracle")
+                main = s in ("chooser_reuse", "oracle")
                 ax.plot(ds["target_sel"] * 100, ds[metric], color=COLOR[s],
                         marker=MARKER[s], markersize=6 if main else 4.5,
                         linewidth=1.8 if main else 1.2,
@@ -144,7 +152,7 @@ def plot(summ, figdir):
             pct_axis(ax)
             if logy:
                 ax.set_yscale("log")
-            ax.set_title(CORR_TITLE[corr], color="#222222")
+            ax.set_title(titles[corr], color="#222222")
             ax.set_xlabel("filter selectivity (%)")
         axes[0].set_ylabel(ylabel)
         if metric == "recall":
@@ -154,15 +162,15 @@ def plot(summ, figdir):
                    bbox_to_anchor=(0.5, 1.07), handlelength=1.8, columnspacing=1.0)
         fig.tight_layout()
         for ext in ("pdf", "png"):
-            fig.savefig(figdir / f"{fname}.{ext}", bbox_inches="tight", dpi=200)
+            fig.savefig(figdir / f"{fname}{sfx}.{ext}", bbox_inches="tight", dpi=200)
         plt.close(fig)
 
-    all_s = FIXED + ["pg_default", "chooser"]  # chooser_sel sadece chooser figurunde
+    all_s = FIXED + ["pg_default", "chooser_reuse"]  # diger chooser'lar chooser figurunde
     panel_fig("recall", all_s, "recall@10 (mean)", "recall", logy=False)
     panel_fig("p50_ms", all_s, "p50 latency (ms)", "latency", logy=True)
 
     # Chooser figuru: ust satir recall, alt satir latency; sadece 3 seri
-    three = [s for s in ["pg_default", "chooser_sel", "chooser", "oracle"]
+    three = [s for s in ["pg_default", "chooser_sel", "chooser", "chooser_reuse", "oracle"]
              if s in summ["strategy"].unique()]
     fig, axes = plt.subplots(2, len(corrs), figsize=(7.0, 3.6), sharex=True, sharey="row")
     for j, corr in enumerate(corrs):
@@ -179,7 +187,7 @@ def plot(summ, figdir):
             if logy:
                 ax.set_yscale("log")
             if i == 0:
-                ax.set_title(CORR_TITLE[corr], color="#222222")
+                ax.set_title(titles[corr], color="#222222")
                 ax.set_ylim(-0.03, 1.03)
             else:
                 ax.set_xlabel("filter selectivity (%)")
@@ -189,11 +197,11 @@ def plot(summ, figdir):
     fig.legend(h, lab, loc="upper center", ncol=len(lab), frameon=False, bbox_to_anchor=(0.5, 1.04))
     fig.tight_layout()
     for ext in ("pdf", "png"):
-        fig.savefig(figdir / f"chooser.{ext}", bbox_inches="tight", dpi=200)
+        fig.savefig(figdir / f"chooser{sfx}.{ext}", bbox_inches="tight", dpi=200)
     plt.close(fig)
 
     # DuckDB vs PostgreSQL: ayni tur strateji ayni renk; DuckDB kesikli + bos marker
-    duck = [s for s in ["exact", "chooser", "duck_exact", "duck_hnsw", "hnsw_iter"]
+    duck = [s for s in ["exact", "chooser_reuse", "duck_exact", "duck_hnsw", "hnsw_iter"]
             if s in summ["strategy"].unique()]
     if not {"duck_exact", "duck_hnsw"} & set(duck):
         return
@@ -212,7 +220,8 @@ def plot(summ, figdir):
                         markeredgewidth=1.2 if is_duck else 0.6,
                         label=("DuckDB " if is_duck else "PostgreSQL ")
                         + {"exact": "exact", "duck_exact": "exact", "duck_hnsw": "HNSW",
-                           "hnsw_iter": "HNSW iterative", "chooser": "chooser (+ probe)"}[s])
+                           "hnsw_iter": "HNSW iterative",
+                           "chooser_reuse": "chooser (+ probe reuse)"}[s])
             pct_axis(ax)
             if logy:
                 ax.set_yscale("log")
@@ -261,9 +270,9 @@ def dataset_stats(n):
     return stats
 
 
-def workload_summary(n):
+def workload_summary(n, sfx=""):
     """gen_workload'un ekrana bastigi dogrulama tablosu (actual_sel, lift)."""
-    src = ROOT / "data" / f"workload_{n}.parquet"
+    src = ROOT / "data" / f"workload{sfx}_{n}.parquet"
     if not src.exists():
         return None
     wl = pd.read_parquet(src, columns=["corr", "target_sel", "actual_sel", "lift"])
@@ -271,7 +280,7 @@ def workload_summary(n):
             .agg(actual_sel=("actual_sel", "median"), lift_mean=("lift", "mean"),
                  lift_median=("lift", "median"), queries=("lift", "size"))
             .round(4))
-    ws.to_csv(ROOT / "results" / f"workload_summary_{n}.csv")
+    ws.to_csv(ROOT / "results" / f"workload_summary{sfx}_{n}.csv")
     return ws
 
 
@@ -279,22 +288,24 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=1_000_000)
     ap.add_argument("--calib", type=int, default=20, help="esik secimi icin kullanilan sorgu sayisi")
+    ap.add_argument("--tag", default="", help="'' (ana workload) ya da 'year'")
     args = ap.parse_args()
+    sfx = f"_{args.tag}" if args.tag else ""
 
-    res = pd.read_parquet(ROOT / "results" / f"pg_{args.n}.parquet")
+    res = pd.read_parquet(ROOT / "results" / f"pg{sfx}_{args.n}.parquet")
     res = res[res["qid"] >= args.calib]
     print(f"Degerlendirme: {res['qid'].nunique()} sorgu (qid >= {args.calib}), "
           f"{res['rep'].nunique()} tekrar, {res['strategy'].nunique()} strateji")
 
     pq = add_oracle(per_query(res))
-    duck_path = ROOT / "results" / f"duckdb_{args.n}.parquet"
+    duck_path = ROOT / "results" / f"duckdb{sfx}_{args.n}.parquet"
     if duck_path.exists():
         dres = pd.read_parquet(duck_path)
         dres = dres[dres["qid"] >= args.calib]
         pq = pd.concat([pq, per_query(dres)], ignore_index=True)
         print(f"DuckDB olcumleri eklendi: {sorted(dres['strategy'].unique())}")
     summ = summarize(pq)
-    summ.round(4).to_csv(ROOT / "results" / f"summary_{args.n}.csv", index=False)
+    summ.round(4).to_csv(ROOT / "results" / f"summary{sfx}_{args.n}.csv", index=False)
 
     head = headline(pq, summ)
     pd.set_option("display.width", 160)
@@ -307,7 +318,7 @@ def main():
     print(picks.round(2).to_string())
 
     path_tables = {}
-    for name in ("chooser_sel", "chooser"):
+    for name in ("chooser_sel", "chooser", "chooser_reuse"):
         ch = res[res["strategy"] == name]
         if len(ch):
             t = pd.crosstab([ch["corr"], ch["target_sel"]], ch["path"], normalize="index").round(2)
@@ -319,10 +330,11 @@ def main():
     print(f"\nTekrarlar arasi latency CV (medyan): {cv.median():.1%}   (max hucre: {cv.max():.1%})")
 
     stats = dataset_stats(args.n)
-    ws = workload_summary(args.n)
+    ws = workload_summary(args.n, sfx)
 
-    md = ROOT / "results" / f"headline_{args.n}.md"
-    parts = [f"# Headline results (n={args.n}, queries qid >= {args.calib})\n",
+    md = ROOT / "results" / f"headline{sfx}_{args.n}.md"
+    parts = [f"# Headline results (n={args.n}, workload '{args.tag or 'main'}', "
+             f"queries qid >= {args.calib})\n",
              head.to_markdown(index=False, floatfmt=".3g"),
              "\n## Oracle picks (share of queries)\n", picks.round(2).to_markdown()]
     for name, t in path_tables.items():
@@ -338,7 +350,7 @@ def main():
 
     figdir = ROOT / "paper" / "figs"
     figdir.mkdir(parents=True, exist_ok=True)
-    plot(summ, figdir)
+    plot(summ, figdir, sfx, CORR_TITLE_YEAR if args.tag == "year" else CORR_TITLE)
     print(f"\nTablolar: results/ (summary, headline, dataset_stats, workload_summary)"
           f"   Figurler: paper/figs/")
 

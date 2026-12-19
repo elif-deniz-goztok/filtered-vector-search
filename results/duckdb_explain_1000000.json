@@ -1,0 +1,6381 @@
+[
+ {
+  "corr": "neg",
+  "sel": 0.001,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.8e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.000967,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00016779999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0004113,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.004421400000000001,
+    "rows": 10,
+    "scanned": 737280,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: optional: (category IN ('cs.OH', 'q-fin.RM'))\", \"optional: (rand_num <= 815.7100219726562)\"], \"Dynamic Filters\": \"(optional: (rowid IN (122662, 174097, 233422, 267626, 601203, 6"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 0.0062002,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0106445,
+    "rows": 1000,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0010547,
+    "rows": 1000,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#1\", \"#2\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 0.0382624,
+    "rows": 1000,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"((category = 'cs.OH') OR (category = 'q-fin.RM'))\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 6.0018438,
+    "rows": 816086,
+    "scanned": 1000000,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"category\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.OH', 'q-fin.RM'))\", \"(rand_num <= 815.7100219726562)\"], \"Estimated Cardinality\": \"200000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.4e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0010644,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00018889999999999998,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00033630000000000004,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0023974,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.16e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.00011860000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.001,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 9.499999999999999e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0010102,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001348,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00029309999999999997,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0034831,
+    "rows": 10,
+    "scanned": 827968,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: optional: (category IN ('cs.MM', 'cs.DB'))\", \"optional: (rand_num <= 276.6300048828125)\"], \"Dynamic Filters\": \"(optional: (rowid IN (72383, 113403, 157933, 232835, 287990, 39908"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 0.0048857,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.009286299999999997,
+    "rows": 1000,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0008331999999999999,
+    "rows": 1000,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#1\", \"#2\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 0.0248712,
+    "rows": 1000,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"((category = 'cs.MM') OR (category = 'cs.DB'))\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 2.4994892,
+    "rows": 276869,
+    "scanned": 1000000,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"category\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.MM', 'cs.DB'))\", \"(rand_num <= 276.6300048828125)\"], \"Estimated Cardinality\": \"200000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.8e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0008034,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001363,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0003308,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0022013,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.58e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.00010300000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.001,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 1.01e-05,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0004942,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 9.199999999999999e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002568,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0020877000000000005,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: (category = 'cs.CY')\", \"optional: (rand_num <= 193.89999389648438)\"], \"Dynamic Filters\": \"(optional: (rowid IN (160630, 188140, 231622, 414191, 527828, 572157, 653219, 696084, 7"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.39e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"6370\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001643,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"embedding\"], \"Filters\": [\"(category = 'cs.CY')\", \"(rand_num <= 193.89999389648438)\"], \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.899999999999999e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006634000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001104,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002418,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0015707999999999998,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.07e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001006,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.003,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.3999999999999995e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005495,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001102,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002962,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0028281,
+    "rows": 10,
+    "scanned": 737280,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: optional: (category IN ('cs.OH', 'q-fin.RM', 'stat.AP'))\", \"optional: (rand_num <= 637.0700073242188)\"], \"Dynamic Filters\": \"(optional: (rowid IN (93787, 95515, 127362, 233422, "
+   },
+   {
+    "op": "TOP_N",
+    "sec": 0.0056761,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.013795600000000002,
+    "rows": 3000,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0010035999999999999,
+    "rows": 3000,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#1\", \"#2\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 0.04654229999999999,
+    "rows": 3000,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"((category = 'cs.OH') OR (category = 'q-fin.RM') OR (category = 'stat.AP'))\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 4.9594674,
+    "rows": 637000,
+    "scanned": 1000000,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"category\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.OH', 'q-fin.RM', 'stat.AP'))\", \"(rand_num <= 637.0700073242188)\"], \"Estimated Cardinality\": \"200000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.3999999999999995e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0011129,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00011399999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002957,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0020399,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.53e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001203,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.003,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.6e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0008039000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 9.28e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00027120000000000003,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0018903000000000001,
+    "rows": 10,
+    "scanned": 507904,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: optional: (category IN ('cs.MM', 'cs.DB'))\", \"optional: (rand_num <= 844.5900268554688)\"], \"Dynamic Filters\": \"(optional: (rowid IN (67590, 72383, 113403, 249413, 314533, 451543"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 0.0057431999999999995,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.013614900000000001,
+    "rows": 3000,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0009647999999999998,
+    "rows": 3000,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#1\", \"#2\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 0.041741900000000005,
+    "rows": 3000,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"((category = 'cs.MM') OR (category = 'cs.DB'))\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 5.844827100000002,
+    "rows": 845239,
+    "scanned": 1000000,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"category\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.MM', 'cs.DB'))\", \"(rand_num <= 844.5900268554688)\"], \"Estimated Cardinality\": \"200000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 6.2e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006443,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00011289999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002677,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0020591,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.07e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.19e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.003,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 1.1e-05,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007159,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 9.91e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002827,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0025956000000000004,
+    "rows": 10,
+    "scanned": 721472,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: (category = 'cs.CY')\", \"optional: (rand_num <= 584.47998046875)\"], \"Dynamic Filters\": \"(optional: (rowid IN (231622, 256199, 383517, 427227, 461333, 634044, 791569, 892672, 8932"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 5.56e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"6370\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001725,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"embedding\"], \"Filters\": [\"(category = 'cs.CY')\", \"(rand_num <= 584.47998046875)\"], \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.1e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.000499,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0004091,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002638,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017632000000000001,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.57e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001067,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.01,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 9e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0009027,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00010680000000000002,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0003708,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0037706,
+    "rows": 10,
+    "scanned": 950848,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: optional: (category IN ('cs.OH', 'q-fin.RM', 'stat.AP', 'eess.SY'))\", \"optional: (rand_num <= 728.7000122070312)\"], \"Dynamic Filters\": \"(optional: (rowid IN (93787, 95515, 12427"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 0.007302899999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0274623,
+    "rows": 10001,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0012773999999999997,
+    "rows": 10001,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#1\", \"#2\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 0.08583709999999999,
+    "rows": 10001,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"((category = 'cs.OH') OR (category = 'q-fin.RM') OR (category = 'stat.AP') OR (category = 'eess.SY'))\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 5.371560000000001,
+    "rows": 728862,
+    "scanned": 1000000,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"category\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.OH', 'q-fin.RM', 'stat.AP', 'eess.SY'))\", \"(rand_num <= 728.7000122070312)\"], \"Estimated Cardinality\": \"200000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.2e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0008081,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 9.92e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002493,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017407,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.05e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.669999999999999e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.01,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.499999999999999e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 1.22e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.61e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 5e-07,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 2.1e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0001539,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0002481,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.MM', 'cs.DB', 'q-bio.GN', 'cmp-lg', 'cs.AR', 'cs.CY'))\", \"(rand_num <= 864.469970703125)\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 6.1e-06,
+    "rows": 6,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"6\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.8e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.001014,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 9.68e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002566,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0024905000000000005,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 3.4e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001115,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.01,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.2e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0008738999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00011039999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00032710000000000004,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0028718,
+    "rows": 10,
+    "scanned": 721472,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: optional: (category IN ('cs.CY', 'cs.GT', 'cs.NI'))\", \"optional: (rand_num <= 687.3400268554688)\"], \"Dynamic Filters\": \"(optional: (rowid IN (126367, 170774, 411955, 509994, 549"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 0.0063837,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.025779900000000005,
+    "rows": 10000,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0011978,
+    "rows": 10000,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#1\", \"#2\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 0.07129049999999998,
+    "rows": 10000,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"((category = 'cs.CY') OR (category = 'cs.GT') OR (category = 'cs.NI'))\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 5.0024751,
+    "rows": 687477,
+    "scanned": 1000000,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"category\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.CY', 'cs.GT', 'cs.NI'))\", \"(rand_num <= 687.3400268554688)\"], \"Estimated Cardinality\": \"200000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.899999999999999e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005176000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00010760000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002884,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017107,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.54e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.75e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.03,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 2.2899999999999998e-05,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 1.24e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.15e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 5e-07,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 1.7e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0001637,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001771,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.OH', 'q-fin.RM', 'stat.AP', 'eess.SY', 'stat.ME', 'math.OC'))\", \"(rand_num <= 852.27001953125)\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 3.3e-06,
+    "rows": 6,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"6\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.8e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007055,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 9.28e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002449,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0018089,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.51e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 9.719999999999999e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.03,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 1.1e-05,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 1.16e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.15e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 6e-07,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 1.7e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0001537,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.000195,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.MM', 'cs.DB', 'q-bio.GN', 'cmp-lg', 'cs.AR', 'cs.CY', 'cs.CL'))\", \"(rand_num <= 760.469970703125)\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 2.7000000000000004e-06,
+    "rows": 7,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"7\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.9999999999999996e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007528,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 9.79e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00023480000000000002,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0018154,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.52e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 9.240000000000001e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.03,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 1.1000000000000001e-05,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 1.06e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.19e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 6e-07,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 1.9e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00018879999999999998,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.00021349999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.CY', 'cs.GT', 'cs.NI', 'cs.SI', 'econ.TH', 'cs.SY', 'cs.MA', 'cs.DL', 'cs.OS', 'cs.OH', 'cs.GL', 'econ.GN', 'cs.HC'))\", \"(rand_num <= 957.09002685"
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 3.3e-06,
+    "rows": 13,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"13\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.8e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005247,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001097,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002792,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017672999999999999,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.07e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 9.35e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.1,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 1.1200000000000001e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.12e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 7e-07,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 1.8e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002347,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001723,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.OH', 'q-fin.RM', 'stat.AP', 'eess.SY', 'stat.ME', 'math.OC', 'bayes-an', 'cs.SY', 'stat.CO', 'econ.EM', 'cmp-lg', 'stat.OT', 'cs.CY', 'cs.CE', 'q-"
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 2.1000000000000002e-06,
+    "rows": 29,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"29\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.9e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0009958,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001078,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002751,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0021633,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.1e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.7e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.1,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.2000000000000005e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 1.3e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.11e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 6e-07,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 1.9e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.000185,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.00018600000000000002,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.MM', 'cs.DB', 'q-bio.GN', 'cmp-lg', 'cs.AR', 'cs.CY', 'cs.CL', 'cs.GR', 'cs.HC', 'cs.DL', 'cs.IR', 'cs.SI', 'cs.OH', 'cs.MS', 'cs.SE', 'physics.ao"
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 2.2e-06,
+    "rows": 17,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"17\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 6.9e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006402,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00012080000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00024660000000000003,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0021129,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.52e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001037,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.1,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 1.1000000000000001e-05,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 1.3300000000000001e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.42e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 6e-07,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 2.2e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002555,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.00021600000000000002,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.CY', 'cs.GT', 'cs.NI', 'cs.SI', 'econ.TH', 'cs.SY', 'cs.MA', 'cs.DL', 'cs.OS', 'cs.OH', 'cs.GL', 'econ.GN', 'cs.HC', 'physics.soc-ph', 'eess.SY', "
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 2.4999999999999998e-06,
+    "rows": 33,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"33\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 6.8e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.000514,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.000107,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002775,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0018253999999999998,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.06e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 7.97e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.3,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.2999999999999996e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 1e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.17e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 6e-07,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 2.3e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0003153,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001854,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.OH', 'q-fin.RM', 'stat.AP', 'eess.SY', 'stat.ME', 'math.OC', 'bayes-an', 'cs.SY', 'stat.CO', 'econ.EM', 'cmp-lg', 'stat.OT', 'cs.CY', 'cs.CE', 'q-"
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 3.5e-06,
+    "rows": 73,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"73\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.2999999999999996e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007336,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001022,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002651,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0018219000000000002,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.54e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001143,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.3,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 1.6400000000000002e-05,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 1.18e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.11e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 8e-07,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 1.9e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0003162,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001727,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.MM', 'cs.DB', 'q-bio.GN', 'cmp-lg', 'cs.AR', 'cs.CY', 'cs.CL', 'cs.GR', 'cs.HC', 'cs.DL', 'cs.IR', 'cs.SI', 'cs.OH', 'cs.MS', 'cs.SE', 'physics.ao"
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 2.8e-06,
+    "rows": 51,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"51\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 6.7e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.000597,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001081,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002536,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017068,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.12e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 9.04e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "neg",
+  "sel": 0.3,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 1.01e-05,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 1.23e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.19e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 6e-07,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 2e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0003313,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.000202,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('cs.CY', 'cs.GT', 'cs.NI', 'cs.SI', 'econ.TH', 'cs.SY', 'cs.MA', 'cs.DL', 'cs.OS', 'cs.OH', 'cs.GL', 'econ.GN', 'cs.HC', 'physics.soc-ph', 'eess.SY', "
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 3.4e-06,
+    "rows": 71,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"71\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.9999999999999996e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0004997999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001072,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002656,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0016441,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.52e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.64e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.001,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 6.3e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005434,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.000118,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002902,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.002593,
+    "rows": 10,
+    "scanned": 705088,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 0.9700000286102295))\", \"Dynamic Filters\": \"(optional: (rowid IN (197550, 205735, 293048, 348723, 427419, 455357, 584201, 587000, 736294, 95347"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.82e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.000163,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 0.9700000286102295)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 6e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0011163,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 9.74e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00024370000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017821,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.54e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001026,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.001,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.6e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007334,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 9.79e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00024930000000000004,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0022813,
+    "rows": 10,
+    "scanned": 705088,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 0.9700000286102295))\", \"Dynamic Filters\": \"(optional: (rowid IN (114491, 211087, 211111, 435355, 455357, 601926, 629406, 638238, 876754, 97438"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 3.79e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001884,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 0.9700000286102295)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.9999999999999996e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0008259999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00010530000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00022689999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0019395000000000003,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.56e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001286,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.001,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.8e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.00045569999999999996,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001018,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00024260000000000004,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0019475999999999999,
+    "rows": 10,
+    "scanned": 582208,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 0.9700000286102295))\", \"Dynamic Filters\": \"(optional: (rowid IN (262562, 421936, 441833, 495483, 524498, 540327, 616124, 862095, 974890, 99439"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.3e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.00013330000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 0.9700000286102295)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.2e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005581,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00010989999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.000249,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0016580000000000002,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.1e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 7.829999999999999e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.003,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.6e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005701,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00011970000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002543,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0015627,
+    "rows": 10,
+    "scanned": 459328,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 2.9200000762939453))\", \"Dynamic Filters\": \"(optional: (rowid IN (231009, 439394, 534441, 564560, 576693, 584201, 590802, 611896, 918119, 98725"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.34e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001309,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 2.9200000762939453)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.8e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006515,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00010629999999999998,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002253,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0018997,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.06e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.819999999999999e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.003,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.6e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0011044000000000002,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00013309999999999998,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002636,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0027301,
+    "rows": 10,
+    "scanned": 721472,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 2.9200000762939453))\", \"Dynamic Filters\": \"(optional: (rowid IN (68316, 211087, 252174, 435355, 551372, 565653, 629406, 638238, 727923, 974384"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.36e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.00014450000000000002,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 2.9200000762939453)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.9e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005849,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001005,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.000242,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017016,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.53e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 9.27e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.003,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.1e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007428000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001091,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002954,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0033267,
+    "rows": 10,
+    "scanned": 950848,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 2.9200000762939453))\", \"Dynamic Filters\": \"(optional: (rowid IN (120454, 245131, 262562, 421936, 441833, 490924, 524498, 693179, 852755, 99439"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 3.07e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001419,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 2.9200000762939453)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.5e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005088,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001079,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002526,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0015884999999999999,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.6e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 9.669999999999999e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.01,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.899999999999999e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0010425,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001418,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002564,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0034774,
+    "rows": 10,
+    "scanned": 950848,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 10.050000190734863))\", \"Dynamic Filters\": \"(optional: (rowid IN (15172, 195620, 371176, 431891, 554588, 728695, 801332, 846272, 898781, 982704"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.35e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001402,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 10.050000190734863)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.9999999999999996e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007028000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00011339999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002488,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0019028,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.1e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.659999999999999e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.01,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.5e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006163000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00010899999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00025939999999999996,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0023333,
+    "rows": 10,
+    "scanned": 647168,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 10.050000190734863))\", \"Dynamic Filters\": \"(optional: (rowid IN (140913, 252174, 466698, 551372, 587154, 629406, 681853, 727923, 781214, 90337"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.31e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001417,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 10.050000190734863)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.7e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006905,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00011209999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00027309999999999997,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0018789,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.54e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 9.91e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.01,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.7e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006942999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001268,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002546,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0023121,
+    "rows": 10,
+    "scanned": 737280,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 10.050000190734863))\", \"Dynamic Filters\": \"(optional: (rowid IN (58947, 125910, 320990, 364807, 421936, 441833, 664709, 738418, 796628, 828638"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.27e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001346,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 10.050000190734863)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.9999999999999996e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0004315,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00011530000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00025299999999999997,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0016428999999999997,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.54e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001045,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.03,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.5e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006099,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001237,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002478,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0022459,
+    "rows": 10,
+    "scanned": 705088,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 29.889999389648438))\", \"Dynamic Filters\": \"(optional: (rowid IN (15172, 61844, 130357, 195620, 371176, 390583, 431891, 482437, 801332, 982704)"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.35e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001337,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 29.889999389648438)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.8e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007398999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001203,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002552,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0019213999999999998,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.07e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.719999999999999e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.03,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.5e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0004007,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 9.84e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002624,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0020347,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 29.889999389648438))\", \"Dynamic Filters\": \"(optional: (rowid IN (119617, 394358, 434685, 466698, 587154, 629406, 681853, 686071, 691642, 84182"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.9e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001492,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 29.889999389648438)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.1e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0004524,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001244,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002338,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0021365000000000004,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.02e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.049999999999999e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.03,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.1e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0004284,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00010430000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002538,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0019377,
+    "rows": 10,
+    "scanned": 582208,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 29.889999389648438))\", \"Dynamic Filters\": \"(optional: (rowid IN (320990, 364807, 503530, 506471, 664709, 703295, 834615, 883941, 888272, 93300"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.78e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.00017820000000000002,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 29.889999389648438)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.4e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006905,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001119,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002596,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0018174,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.08e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 7.92e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.1,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.5e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0010890000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001228,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002663,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0031471999999999997,
+    "rows": 10,
+    "scanned": 721472,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 100.22000122070312))\", \"Dynamic Filters\": \"(optional: (rowid IN (40102, 85048, 187734, 195620, 259198, 371176, 528995, 603003, 860841, 978062)"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.3e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.000145,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 100.22000122070312)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.4e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005916000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001154,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00026000000000000003,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0018931,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.07e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.939999999999999e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.1,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.2e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006908000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00010449999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002374,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0025415,
+    "rows": 10,
+    "scanned": 753664,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 100.22000122070312))\", \"Dynamic Filters\": \"(optional: (rowid IN (1093, 203393, 248943, 278313, 394358, 443027, 506437, 679963, 699846, 841824)"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.41e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001456,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 100.22000122070312)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.9e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005202,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 9.85e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00023189999999999997,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0016289,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.51e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001033,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.1,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.3e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.00043190000000000004,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001353,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00026270000000000004,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0026549,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 100.22000122070312))\", \"Dynamic Filters\": \"(optional: (rowid IN (43444, 111797, 244311, 364807, 396593, 399206, 427263, 446351, 450442, 664709"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.4e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001282,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 100.22000122070312)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.899999999999999e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005172,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001059,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002433,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0016284,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.05e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.15e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.3,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 1.2600000000000001e-05,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.00045390000000000003,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001052,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002183,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0022078,
+    "rows": 10,
+    "scanned": 524288,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 299.8900146484375))\", \"Dynamic Filters\": \"(optional: (rowid IN (149273, 251937, 259198, 355573, 366260, 548299, 573299, 631337, 780146, 905219"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.34e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.00016409999999999998,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 299.8900146484375)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006617999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00010769999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00027949999999999996,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0018497000000000001,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.05e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.71e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.3,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 6e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007122,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001084,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002371,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0025867,
+    "rows": 10,
+    "scanned": 753664,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 299.8900146484375))\", \"Dynamic Filters\": \"(optional: (rowid IN (9991, 203393, 248943, 337452, 415477, 451248, 506437, 633139, 679963, 701400))"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 3.04e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0002009,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 299.8900146484375)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.2999999999999996e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006492000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.000131,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002817,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0021075,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 3.41e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 9.59e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 0.3,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.3e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.00034209999999999997,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001147,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00022279999999999997,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0020555,
+    "rows": 10,
+    "scanned": 491520,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": \"optional: ((rand_num >= 0.0) AND (rand_num <= 299.8900146484375))\", \"Dynamic Filters\": \"(optional: (rowid IN (43444, 111797, 155719, 244311, 396593, 427263, 446351, 450442, 471633, 794471)"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.33e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001209,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"rand_num\", \"embedding\"], \"Filters\": \"(rand_num <= 299.8900146484375)\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 9.2e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.00044130000000000005,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 9.38e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002653,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017328,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.54e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001066,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 1.0,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.6e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007196,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00011009999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002532,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0018804,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.07e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.92e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.8e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007178,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001164,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002618,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0019364,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.09e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 9.21e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 1.0,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.3e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006838,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00011619999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002268,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0016410999999999997,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.03e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.48e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.8e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0009305,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001145,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002713,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.001915,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.5e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 9.190000000000001e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "none",
+  "sel": 1.0,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.6e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007214000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00011989999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00025160000000000004,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017921,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.08e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 7.91e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.8e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005272,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00012119999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002343,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017403000000000002,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.09e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 7.829999999999999e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.001,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.5e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006319,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001223,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.000307,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0027857,
+    "rows": 10,
+    "scanned": 705088,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: (category = 'physics.atom-ph')\", \"optional: (rand_num <= 227.85000610351562)\"], \"Dynamic Filters\": \"(optional: (rowid IN (4529, 121936, 175359, 202265, 217249, 437900, 557715, 6"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.58e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"6370\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001997,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"embedding\"], \"Filters\": [\"(category = 'physics.atom-ph')\", \"(rand_num <= 227.85000610351562)\"], \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.3e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007886,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001225,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00025330000000000003,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0024006,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.05e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.83e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.001,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.7e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005991,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.000106,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00023910000000000004,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0020772,
+    "rows": 10,
+    "scanned": 524288,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: (category = 'quant-ph')\", \"optional: (rand_num <= 22.690000534057617)\"], \"Dynamic Filters\": \"(optional: (rowid IN (252174, 434685, 466698, 587154, 629406, 681853, 686071, 717592"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.34e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"6370\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.00016040000000000002,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"embedding\"], \"Filters\": [\"(category = 'quant-ph')\", \"(rand_num <= 22.690000534057617)\"], \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 1.61e-05,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006478,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.000144,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00022549999999999998,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0018545000000000002,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.14e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.44e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.001,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.7e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006632000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00010329999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002595,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0024376,
+    "rows": 10,
+    "scanned": 737280,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: (category = 'hep-th')\", \"optional: (rand_num <= 27.549999237060547)\"], \"Dynamic Filters\": \"(optional: (rowid IN (58947, 125910, 307682, 458933, 503530, 506471, 568308, 818386, 8"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 3.17e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"6370\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001583,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"embedding\"], \"Filters\": [\"(category = 'hep-th')\", \"(rand_num <= 27.549999237060547)\"], \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.6e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0004339000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00010410000000000002,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002485,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0015940000000000001,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.16e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.39e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.003,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.400000000000001e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0004633,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001116,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002742,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0018703,
+    "rows": 10,
+    "scanned": 475712,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: (category = 'physics.atom-ph')\", \"optional: (rand_num <= 688.530029296875)\"], \"Dynamic Filters\": \"(optional: (rowid IN (4529, 175359, 183927, 202265, 248821, 708875, 957055, 993"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.32e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"6370\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.000162,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"embedding\"], \"Filters\": [\"(category = 'physics.atom-ph')\", \"(rand_num <= 688.530029296875)\"], \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.4e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0008385999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001348,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002491,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0019205000000000001,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.14e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.73e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.003,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.2e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0013098,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00011319999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00032309999999999994,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0024134000000000004,
+    "rows": 10,
+    "scanned": 753664,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: (category = 'quant-ph')\", \"optional: (rand_num <= 68.5999984741211)\"], \"Dynamic Filters\": \"(optional: (rowid IN (119617, 248943, 293759, 394358, 443027, 506437, 587154, 653501, "
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.36e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"6370\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001774,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"embedding\"], \"Filters\": [\"(category = 'quant-ph')\", \"(rand_num <= 68.5999984741211)\"], \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.2999999999999996e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006415,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001033,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00021330000000000003,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0016459,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.07e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.369999999999999e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.003,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.4e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0009652999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001003,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00027729999999999996,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0027007999999999997,
+    "rows": 10,
+    "scanned": 770048,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: (category = 'hep-th')\", \"optional: (rand_num <= 85.12999725341797)\"], \"Dynamic Filters\": \"(optional: (rowid IN (67254, 97798, 140005, 257555, 465642, 506471, 514966, 645673, 757"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.81e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"6370\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001914,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"embedding\"], \"Filters\": [\"(category = 'hep-th')\", \"(rand_num <= 85.12999725341797)\"], \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.9e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0008139999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00012859999999999998,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002669,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0018804999999999998,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.52e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.00010219999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.01,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.999999999999999e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007656999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001123,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002534,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.003251,
+    "rows": 10,
+    "scanned": 844352,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: optional: (category IN ('physics.atom-ph', 'physics.atm-clus', 'physics.optics'))\", \"optional: (rand_num <= 617.6900024414062)\"], \"Dynamic Filters\": \"(optional: (rowid IN (4529,"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 0.006028200000000002,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0247127,
+    "rows": 10000,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0010182000000000001,
+    "rows": 10000,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#1\", \"#2\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 0.0690724,
+    "rows": 10000,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"((category = 'physics.atom-ph') OR (category = 'physics.atm-clus') OR (category = 'physics.optics'))\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 4.560507,
+    "rows": 617725,
+    "scanned": 1000000,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"category\", \"embedding\"], \"Filters\": [\"optional: (category IN ('physics.atom-ph', 'physics.atm-clus', 'physics.optics'))\", \"(rand_num <= 617.6900024414062)\"], \"Estimated Cardinality\": \"200000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.2e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006510999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 9.680000000000001e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002654,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017648,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.66e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0002698,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.01,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.8e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007566999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00010829999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.000287,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0027673,
+    "rows": 10,
+    "scanned": 753664,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: (category = 'quant-ph')\", \"optional: (rand_num <= 227.8699951171875)\"], \"Dynamic Filters\": \"(optional: (rowid IN (31998, 203393, 248943, 337452, 376400, 415477, 451248, 506437, "
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 4.09e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"6370\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0002549,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"embedding\"], \"Filters\": [\"(category = 'quant-ph')\", \"(rand_num <= 227.8699951171875)\"], \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.9999999999999996e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007153,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00011680000000000002,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00023079999999999997,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0018588000000000003,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.11e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.8e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.01,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.6e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006138999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001138,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002785,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0028861,
+    "rows": 10,
+    "scanned": 737280,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: (category = 'hep-th')\", \"optional: (rand_num <= 285.4599914550781)\"], \"Dynamic Filters\": \"(optional: (rowid IN (97798, 115163, 155719, 382089, 598604, 645673, 764944, 794471, 83"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.23e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"6370\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001451,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"embedding\"], \"Filters\": [\"(category = 'hep-th')\", \"(rand_num <= 285.4599914550781)\"], \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.5e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005038999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001128,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.000254,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0019862,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.06e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 7.72e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.03,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.5e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0008745000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.000118,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00026880000000000003,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0031384000000000004,
+    "rows": 10,
+    "scanned": 844352,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: optional: (category IN ('physics.atom-ph', 'physics.atm-clus', 'physics.optics', 'cond-mat.mes-hall'))\", \"optional: (rand_num <= 787.72998046875)\"], \"Dynamic Filters\": \"(optiona"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 0.008416599999999998,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0603268,
+    "rows": 30000,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0015163,
+    "rows": 30000,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#1\", \"#2\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 0.1511536,
+    "rows": 30000,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"((category = 'physics.atom-ph') OR (category = 'physics.atm-clus') OR (category = 'physics.optics') OR (category = 'cond-mat.mes-hall'))\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 5.329956200000002,
+    "rows": 787672,
+    "scanned": 1000000,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"category\", \"embedding\"], \"Filters\": [\"optional: (category IN ('physics.atom-ph', 'physics.atm-clus', 'physics.optics', 'cond-mat.mes-hall'))\", \"(rand_num <= 787.72998046875)\"], \"Estimated Cardinality\": \"200000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.1e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007132,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001161,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00028429999999999997,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0019592,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.64e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 9.549999999999999e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.03,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.3e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.00031749999999999997,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001078,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002265,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017718999999999996,
+    "rows": 10,
+    "scanned": 385024,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: (category = 'quant-ph')\", \"optional: (rand_num <= 690.6300048828125)\"], \"Dynamic Filters\": \"(optional: (rowid IN (152435, 180883, 192611, 203393, 262100, 415477, 417474, 453367,"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.34e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"6370\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001518,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"embedding\"], \"Filters\": [\"(category = 'quant-ph')\", \"(rand_num <= 690.6300048828125)\"], \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.9e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0007324,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001111,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.000237,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017485,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.08e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.290000000000001e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.03,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.4e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0010059000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001313,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00026790000000000006,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.00308,
+    "rows": 10,
+    "scanned": 721472,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Filters\": [\"optional: (category = 'hep-th')\", \"optional: (rand_num <= 839.7000122070312)\"], \"Dynamic Filters\": \"(optional: (rowid IN (1625, 46671, 155719, 270189, 382089, 623133, 770323, 794471, 8303"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.29e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"6370\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001907,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"embedding\"], \"Filters\": [\"(category = 'hep-th')\", \"(rand_num <= 839.7000122070312)\"], \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006753999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001104,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00023669999999999995,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017884,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.03e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 7.73e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.1,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 9.6e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 1.3700000000000001e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.1e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 6e-07,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 2.1e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00024139999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001884,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('physics.atom-ph', 'physics.atm-clus', 'physics.optics', 'cond-mat.mes-hall', 'cond-mat.mtrl-sci', 'cond-mat.other', 'atom-ph', 'cond-mat.str-el', 'ph"
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 3.4e-06,
+    "rows": 12,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"12\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.8e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005911,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00011920000000000001,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002534,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0022968,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.55e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001092,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.1,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 6.2e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 1.15e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.14e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 5e-07,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 2.1e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00019,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0002093,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('quant-ph', 'math-ph', 'math.FA', 'funct-an', 'math.SP', 'chao-dyn', 'cond-mat.quant-gas', 'physics.gen-ph', 'math.AP', 'cond-mat.stat-mech'))\", \"(ran"
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 1.16e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"10\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.199999999999999e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006954,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001233,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0003127,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0020474,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.62e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 9.53e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.1,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 7.499999999999999e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 9.800000000000001e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.09e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 5e-07,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 1.9e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0001359,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001537,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('hep-th', 'hep-lat', 'hep-ph', 'q-alg', 'math.QA', 'math-ph'))\", \"(rand_num <= 986.9400024414062)\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 3.4e-06,
+    "rows": 6,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"6\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 5.2e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0006151,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001141,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.000271,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017591,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.06e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 7.54e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.3,
+  "qid": 20,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.7e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 1.0700000000000001e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.14e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 6e-07,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 2.1e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00029279999999999996,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001732,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('physics.atom-ph', 'physics.atm-clus', 'physics.optics', 'cond-mat.mes-hall', 'cond-mat.mtrl-sci', 'cond-mat.other', 'atom-ph', 'cond-mat.str-el', 'ph"
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 3.3e-06,
+    "rows": 30,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"30\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.1e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005681,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001127,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0003045999999999999,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0017981,
+    "rows": 10,
+    "scanned": 614976,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (112639, 251937, 497552, 573299, 584899, 631337, 780146, 811197, 868930, 971742)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.58e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 9.91e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.3,
+  "qid": 21,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 9.3e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 1.3000000000000001e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.63e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 1e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 2.3e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002952,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.00019600000000000002,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('quant-ph', 'math-ph', 'math.FA', 'funct-an', 'math.SP', 'chao-dyn', 'cond-mat.quant-gas', 'physics.gen-ph', 'math.AP', 'cond-mat.stat-mech', 'math.DS"
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 3.6e-06,
+    "rows": 35,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"35\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 6.2e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.0005253,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.0001164,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002296,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0020549,
+    "rows": 10,
+    "scanned": 630784,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (70735, 152435, 192611, 203393, 262100, 415477, 506437, 701400, 752127, 827902)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.04e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 8.3e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ },
+ {
+  "corr": "pos",
+  "sel": 0.3,
+  "qid": 22,
+  "ops": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 8.2e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "TOP_N",
+    "sec": 1.29e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Top\": \"10\", \"Order By\": \"d ASC\", \"Estimated Cardinality\": \"10\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 4.35e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 6e-07,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"#0\", \"#1\"], \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "FILTER",
+    "sec": 1.9e-06,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Expression\": \"IN (...)\", \"Estimated Cardinality\": \"40000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.0002301,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"MARK\", \"Conditions\": \"category = #0\", \"Estimated Cardinality\": \"200000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0001815,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": [\"category\", \"rand_num\", \"id\", \"embedding\"], \"Filters\": [\"optional: (category IN ('hep-th', 'hep-lat', 'hep-ph', 'q-alg', 'math.QA', 'math-ph', 'math.KT', 'physics.gen-ph', 'gr-qc', 'math.RT', 'math.AT', 'hep-ex', 'math.AG', 'dg-ga'"
+   },
+   {
+    "op": "COLUMN_DATA_SCAN",
+    "sec": 2.8000000000000003e-06,
+    "rows": 40,
+    "scanned": 0,
+    "extra": "{\"Estimated Cardinality\": \"40\"}"
+   }
+  ],
+  "ops_nofilter": [
+   {
+    "op": "RESULT_COLLECTOR",
+    "sec": 4.8e-06,
+    "rows": 0,
+    "scanned": 0,
+    "extra": "{}"
+   },
+   {
+    "op": "ORDER_BY",
+    "sec": 0.000641,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Order By\": \"d ASC\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 0.00010600000000000002,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"id\", \"d\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "HASH_JOIN",
+    "sec": 0.00025850000000000005,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Join Type\": \"SEMI\", \"Conditions\": \"rowid = rowid\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 0.0019298,
+    "rows": 10,
+    "scanned": 614400,
+    "extra": "{\"Table\": \"vec_1000000.main.papers\", \"Type\": \"Sequential Scan\", \"Projections\": [\"id\", \"embedding\"], \"Dynamic Filters\": \"(optional: (rowid IN (18380, 111797, 149511, 155719, 269325, 382159, 415183, 446351, 568424, 623133)) AND optional: rowid IN PRF(rowid))\", \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "PROJECTION",
+    "sec": 2.59e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Projections\": [\"d\", \"rowid\"], \"Estimated Cardinality\": \"1000000\"}"
+   },
+   {
+    "op": "TABLE_SCAN",
+    "sec": 9.15e-05,
+    "rows": 10,
+    "scanned": 0,
+    "extra": "{\"Table\": \"papers\", \"HNSW Index\": \"papers_hnsw_idx\", \"Projections\": \"embedding\", \"Estimated Cardinality\": \"1000000\"}"
+   }
+  ]
+ }
+]

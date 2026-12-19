@@ -1,74 +1,535 @@
-% CMP461 DBMS Project (P8) -- ACM sigconf format
-% Derleme: latexmk -pdf main.tex   (veya Overleaf'e paper/ klasorunu yukleyin)
-% "nonacm": ders raporu icin telif/konferans bloklarini gizler.
-% Bir venue'ye gonderirken bu secenegi kaldirip venue'nun istedigi
-% \acmConference, \copyrightyear vb. komutlari ekleyin.
+% CMP461 DBMS Project (P8) -- final report -- ACM sigconf
+% Build:  latexmk -pdf main.tex      (or: python scripts/reproduce.py)
+% Numbers: results/headline*_1000000.md (analyze.py), results/stats*_1000000.md (stats.py),
+%          results/ablation*_1000000.md (ablation.py), results/sensitivity_1000000.md
+%          (sensitivity.py), results/duckdb_explain_1000000.md (duck_explain.py),
+%          paper/baseline_values.tex (reproduce_baseline.py)
 \documentclass[sigconf,nonacm]{acmart}
 
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{xcolor}
 
+\InputIfFileExists{baseline_values.tex}{}{}
+\newcommand{\pending}[1]{\textcolor{red}{\textbf{[pending: #1]}}}
+\newcommand{\fk}{\texttt{filtered\_knn}}
+
+\settopmatter{printacmref=false}
 \begin{document}
 
 \title{Filtered Vector Search Inside Relational Engines: Where Hybrid Queries Break}
-\subtitle{CMP461 Progress Report}
+\subtitle{CMP461 Final Report}
 
-% TODO: e-posta adresinizi yazin
 \author{Elif Deniz G\"{o}ztok}
 \affiliation{%
+  \department{Student No.\ 2230356062}
   \institution{Hacettepe University}
   \city{Ankara}
   \country{T\"{u}rkiye}}
 \email{elifgoztok@hacettepe.edu.tr}
 
 \begin{abstract}
-TODO: 4--6 sentences. Problem, what we measure, main finding, contribution.
+Relational engines now store embeddings next to structured attributes and answer
+hybrid queries that combine $k$-nearest-neighbor search with a \texttt{WHERE}
+clause. We map where these queries break in PostgreSQL~17 with pgvector~0.8 and
+in DuckDB with VSS, on 1M arXiv abstracts, as filter selectivity varies from
+0.1\% to 100\% and the filter is uncorrelated, positively or negatively
+correlated with the query. No fixed strategy is both accurate and fast, and
+PostgreSQL's default plan silently returns a mean recall@10 of only
+0.40, with fewer than half of the true neighbors for 60\% of hybrid queries. We present \fk, a PL/pgSQL access path chooser that needs no new
+index: it combines the planner's selectivity estimate with one unfiltered
+100-neighbor HNSW probe, and when the probe already contains $k$ qualifying rows
+it returns them directly, which we prove exact whenever the probe is. Over 19
+selectivity--correlation cells, \fk\ reaches recall@10 0.981, statistically
+indistinguishable from a per-query oracle (0.985), at 1.50$\times$ the oracle's
+latency, and it keeps recall $\geq 0.9$ in all 12 cells of a second, numeric
+range-filter workload, where the default plan does so in 2. A
+latency-only cost model performs worse than this rule, because it cannot see the
+recall that graph search loses under negative correlation.
 \end{abstract}
 
 \maketitle
 
+% =========================================================================
 \section{Introduction}
-% TODO: Motivasyon (hybrid query ornegi), problem (post-filter az sonuc
-% dondurur, pre-filter index'i kaybeder).
-% ZORUNLU: tek cumlelik arastirma sorusu + beklenen katki.
+Retrieval-augmented applications keep embeddings in the same database as their
+relational data and ask hybrid queries such as ``the 10 papers closest to this
+abstract, in category cs.DB''. In PostgreSQL with pgvector this is ordinary SQL,
+\texttt{WHERE <filter> ORDER BY embedding <=> q LIMIT k}, and the application
+trusts the engine to return the true nearest neighbors that pass the filter.
 
-\textbf{Research question.} TODO: one sentence.
+That trust is misplaced. Approximate nearest neighbor (ANN) indexes such as
+HNSW~\cite{malkov2020hnsw} and IVF~\cite{jegou2011pq} are built without the
+filter in mind. If the engine walks the index and filters afterwards
+(\emph{post-filtering}), a selective filter discards most candidates and the
+query returns too few or wrong rows. If it filters first (\emph{pre-filtering})
+through a B-tree, it computes every distance and loses the index. Which path
+wins depends on the filter's selectivity and on its \emph{correlation} with the
+query vector, and the relational optimizer models only the first. Both kinds of
+correlation are common: a database abstract filtered to cs.DB is positively
+correlated, the same query filtered to astro-ph negatively. In our workload,
+PostgreSQL's own plan returns fewer than half of the true top-10 for
+60.5\% of hybrid queries, without any error or warning.
 
-\textbf{Expected contribution.} TODO.
+\textbf{Research question.} Where do the filtered-search strategies of relational
+engines fail as selectivity and filter--query correlation vary, and can a
+run-time chooser built only from the engine's statistics and existing indexes
+avoid these failures?
+\begin{description}
+\item[RQ1] How do recall, latency and result size of the filtered-search
+  strategies in pgvector~0.8 and DuckDB VSS change, and where does each fail?
+\item[RQ2] Can such a chooser match the best fixed strategy at every point?
+\end{description}
 
-\section{Related Work}
-% TODO: >= 10 makale. Gruplar: (1) ANN indexleri, (2) filtered ANN,
-% (3) vektor veritabanlari / DBMS ici vektor arama, (4) access path selection.
-% ZORUNLU: bolum acik bir "gap" cumlesiyle bitmeli.
-Graph-based indexes such as HNSW~\cite{malkov2020hnsw} \ldots
+\textbf{Contributions.}
+(1)~A failure map of six PostgreSQL and two DuckDB strategies over 19
+selectivity--correlation cells on real embeddings, with confidence intervals,
+plus operator-level profiles that explain DuckDB VSS's latency (Section~\ref{sec:rq1}).
+(2)~\fk, a chooser over the existing HNSW and B-tree indexes with a
+statistically motivated correlation probe and \emph{probe reuse}, which turns the
+probe into an exact answer path at no extra query (Section~\ref{sec:design}).
+(3)~An evaluation against every fixed strategy and a per-query oracle on two
+workloads, an ablation of four decision rules including a latency cost model,
+and a sensitivity study (Sections~\ref{sec:rq2}--\ref{sec:sens}).
+(4)~A public artifact that regenerates every number and figure with one command.
 
-\section{System Setup}
-% TODO: results/env_versions.txt icindeki versiyonlar, donanim
-% (Ryzen 7 5800H, 16 GB RAM, RTX 3060 6 GB, NVMe SSD; WSL2 10 GB),
-% veri seti (1M kayit, 384 boyut, gerekcesi), workload generator, repo linki.
+% =========================================================================
+\section{Background}\label{sec:background}
+\textbf{Definitions.} Let $D$ be the table ($|D| = N$), $q$ a query vector, $f$ a
+filter and $D_f = \{x \in D : f(x)\}$. The \emph{selectivity} of $f$ is
+$s(f) = |D_f|/N$. Let $\mathcal{N}_m(q)$ be the $m$ nearest neighbors of $q$ in
+$D$ without the filter. We measure correlation by the \emph{lift}
+$\ell(q,f) = |\mathcal{N}_{1000}(q) \cap D_f| / (1000\, s(f))$, which is about 1
+for an uncorrelated filter, above 1 if matching rows are near $q$ and near 0 if
+they are far from it; $s\ell$ is the \emph{local selectivity} around $q$. For a
+returned set $A$ and the true $k$-th neighbor $g_k$ in $D_f$, recall uses the
+tie-aware definition of ANN-Benchmarks~\cite{aumuller2020annbenchmarks}:
+$R@k = |\{a \in A : d(q,a) \leq d(q,g_k) + \epsilon\}| / \min(k, |D_f|)$,
+$\epsilon = 10^{-5}$. The \emph{oracle} picks, per (query, filter) pair, the
+fastest fixed strategy with $R@10 \geq 0.9$; it is unrealizable. The
+\emph{slowdown} of a strategy is the geometric mean of its latency over the
+oracle's, over all pairs.
 
-\begin{table}[h]
-  \caption{Software and hardware configuration.}
-  \label{tab:setup}
-  \begin{tabular}{ll}
+\textbf{Filtered-search strategies in pgvector~0.8.} \emph{Exact}: the filter
+through a B-tree (bitmap) or sequential scan, every distance, top-$k$ sort;
+recall 1. \emph{HNSW / IVFFlat post-filter}: an index scan that yields
+\texttt{ef\_search} (HNSW) or \texttt{probes} lists (IVFFlat) worth of
+candidates, filtered afterwards. \emph{Iterative scans} (new in 0.8): when the
+filter discards candidates, the index scan resumes until $k$ rows pass or a scan
+limit is reached. \emph{Default plan}: all indexes present and the planner
+decides with pgvector's default settings. DuckDB's VSS extension adds an HNSW
+index that its optimizer may use for \texttt{ORDER BY distance LIMIT k}.
+
+% =========================================================================
+\section{Design of \fk}\label{sec:design}
+\fk\ (\texttt{db/chooser.sql}, 76 lines of PL/pgSQL without comments) takes the filter
+predicate, $q$ and $k$, and chooses among three paths.
+
+\textbf{Signals.} (i)~The planner's estimate $\hat{s}$, read with
+\texttt{EXPLAIN} on \texttt{SELECT 1 FROM papers WHERE <filter>}: it uses the
+same column statistics as any query and costs well under a millisecond.
+(ii)~A \emph{probe}: one unfiltered HNSW scan for $\mathcal{N}_m(q)$
+($m = 100$, \texttt{ef\_search} $= 100$), keeping the rows that pass the filter
+in distance order, $P = \mathcal{N}_m(q) \cap D_f$, and $h = |P|$.
+
+\textbf{Rule.}
+\begin{equation}
+  \text{path} =
+  \begin{cases}
+    \text{reuse: first $k$ rows of } P & h \geq k,\\
+    \text{exact} & h = 0,\\
+    \text{HNSW iterative} & 2 \leq h < k,\\
+    \text{HNSW iterative if } \hat{s} \geq \tau \text{, else exact} & h = 1,
+  \end{cases}
+\end{equation}
+and if HNSW iterative returns fewer than $k$ rows, \fk\ falls back to exact.
+
+\textbf{Probe reuse is exact.} \emph{If $\mathcal{N}_m(q)$ is exact and
+$h \geq k$, the first $k$ rows of $P$ are the true top-$k$ of $D_f$.} Every
+$x \in D_f \setminus \mathcal{N}_m(q)$ is farther from $q$ than every row of
+$\mathcal{N}_m(q)$, hence than the first $k$ rows of $P$; so no qualifying row is
+missing from the prefix. With an approximate probe, reuse is exactly as accurate
+as the unfiltered HNSW scan at \texttt{ef\_search} $= 100$. Reuse covers the
+cells where the oracle picks HNSW post-filtering (high local selectivity), but
+unlike post-filtering it is never wrong about \emph{when}: it is taken only after
+$k$ qualifying rows were seen.
+
+\textbf{Why the other thresholds.} Without correlation, $h$ is approximately
+Binomial$(m, s)$. For $s \geq 3\%$, $\Pr[h=0] = (1-s)^{100} \leq 0.048$, so $h=0$
+at a non-selective filter is evidence of negative correlation, where HNSW cannot
+reach the matching rows. For $s \leq 0.3\%$, $\Pr[h \geq 2] \leq 0.037$, so
+$h \geq 2$ at a selective filter is evidence of positive correlation, where HNSW
+finds matching rows quickly. Only $h=1$ falls back to the selectivity rule. We
+set $\tau = 1\%$ on 20 calibration queries (Section~\ref{sec:sens}); they are
+excluded from all reported results.
+
+\textbf{Variants.} \emph{Selectivity only}: HNSW iterative iff
+$\hat{s} \geq \tau$. \emph{+ probe}: the rule above without the reuse row (our
+Week~4 chooser). \emph{+ probe reuse}: the full rule.
+
+% =========================================================================
+\section{Implementation}\label{sec:impl}
+\fk\ is a single SQL function, installed with one \texttt{CREATE FUNCTION}, that
+works with the stock pgvector~0.8 extension and the table's existing HNSW and
+B-tree indexes. It forces each path with transaction-local planner settings
+(\texttt{set\_config(..., true)}): the probe and HNSW iterative path disable
+sequential, bitmap and sort plans so that the HNSW scan is used and set
+\texttt{hnsw.iterative\_scan}; the exact path re-enables them and writes the
+\texttt{ORDER BY} key as \texttt{(embedding <=> q) + 0}, an expression no index
+matches, so the planner filters with the B-tree and sorts. The caller's
+\texttt{ef\_search} is restored after the probe. The function returns
+\texttt{(id, dist, path)}, so every measurement records the path it took. The
+filter is passed as SQL text generated by the workload generator, as in an
+application's query builder; it must not come from end users unescaped.
+
+The experiment harness (Python, psycopg~3) runs every strategy in a rolled-back
+transaction that drops the indexes the strategy must not use, so the database
+is never modified. About 2,600 lines of Python scripts generate the data, workloads and
+ground truth, run PostgreSQL and DuckDB, compute statistics and draw every
+figure; \texttt{scripts/reproduce.py} runs them in order.
+
+% =========================================================================
+\section{Experimental Evaluation}\label{sec:eval}
+\subsection{Setup}\label{sec:setup}
+\textbf{Hardware and software.} One laptop: AMD Ryzen~7 5800H (8 cores, 16
+threads), 16\,GB RAM, NVMe SSD, RTX~3060 Laptop GPU (embedding only).
+PostgreSQL~17.6 with pgvector~0.8.0 in Docker under WSL2
+(\texttt{shared\_buffers}=1GB, \texttt{work\_mem}=64MB); DuckDB~2.0.0 with VSS,
+16 threads, natively on Windows. HNSW uses $m=16$,
+\texttt{ef\_construction}=64, \texttt{ef\_search}=40 unless stated; IVFFlat uses
+1000 lists and 10 probes.
+
+\textbf{Dataset.} 1,000,000 papers from the CC0 arXiv metadata snapshot, title +
+abstract embedded with \texttt{all-MiniLM-L6-v2} (384 dimensions, cosine). Rows
+carry a primary category (171 categories), a first-version year (1988--2026)
+and a random attribute independent of the embedding. The HNSW index takes
+407\,s and 1.95\,GB, IVFFlat 223\,s and 1.57\,GB.
+
+\textbf{Workloads.} 100 held-out abstracts are the queries; the first 20
+calibrate $\tau$ and the other 80 are reported. \emph{Main workload}: filters at
+$s \in \{0.1, 0.3, 1, 3, 10, 30, 100\}\%$ with three correlation levels:
+\emph{none} (a numeric range on the random attribute), \emph{positive} (the
+categories whose centroids are closest to $q$) and \emph{negative} (the
+farthest), trimmed to exactly $s$ with the random attribute: 19 cells, 1,900
+pairs. Measured mean lift is 0.99--1.05 (none), 3.2--45.7 (positive) and
+$\leq 0.005$ (negative). \emph{Year workload}: numeric range filters
+\texttt{year BETWEEN a AND b} (trimmed the same way) whose window grows around
+the median year of $\mathcal{N}_{1000}(q)$ (\emph{near}) or from the opposite
+end of the year range (\emph{far}), at $s$ from 0.1\% to 30\%: 12 cells, 1,200
+pairs. Year is only weakly tied to topic: lift is 1.25--1.51 (near) and
+0.78--1.20 (far), a middle regime between the main workload's extremes.
+
+\textbf{Procedure.} Every pair runs 5 times after a warm-up; a pair's latency is
+the median of its runs (median coefficient of variation 3.6\%). One plan
+per strategy and cell is recorded with \texttt{EXPLAIN}. Confidence intervals
+are 95\% cluster bootstraps over the 80 evaluation queries, resampling all cells
+of a query together; paired comparisons use the Wilcoxon signed-rank test on
+per-query mean recall.
+
+\subsection{Baseline reproduction}\label{sec:baseline}
+To validate the setup we reproduce ANN-Benchmarks'~\cite{aumuller2020annbenchmarks}
+published result for pgvector on SIFT1M (\texttt{sift-128-euclidean}, $k=10$):
+its most accurate IVFFlat point, \texttt{lists}=4000 and \texttt{probes}=100,
+reaches recall@10 0.9893.
+\ifdefined\blDone
+We measure \blRecall{} on our hardware, a deviation of \blDev, \blVerdict. Over
+\texttt{probes} $\in \{1,\dots,100\}$ recall ranges over \blRecallRange; the
+index takes \blBuild\,s and \blIndexMB\,MB. Throughput (\blQps{} vs.\ 19
+queries/s published) is not comparable across machines.
+\fi
+On the same table, HNSW at our parameters ($m=16$,
+\texttt{ef\_construction}=64; 237\,s, 782\,MB) reaches recall 0.937 at
+\texttt{ef\_search}=40, and 0.977--0.988 at 80--120, around the probe's
+setting of 100 (Figure~\ref{fig:sens}c), so unfiltered HNSW search is accurate in our
+configuration and the failures below come from filtering.
+
+\begin{table*}[t]
+  \caption{Main workload: 80 evaluation queries $\times$ 19 cells, 5 repetitions
+  (95\% cluster bootstrap CIs). Cells: cells with mean recall@10 $\geq 0.9$. Rows:
+  mean rows returned ($k=10$). $<k$: share of pairs returning fewer than $k$
+  rows.}
+  \label{tab:results}
+  \small
+  \begin{tabular}{lcccccccc}
     \toprule
-    Component & Version / value \\
+    Strategy & Recall@10 & [95\% CI] & Cells & Rows & $<k$ & p50 ms & p99 ms & Slowdown [95\% CI] \\
     \midrule
-    PostgreSQL & 17.6 \\
-    pgvector & 0.8.0 \\
-    DuckDB & 2.0.0 \\
-    DuckDB VSS & TODO \\
+    exact               & 1.000 & --            & 19 & 10.0 & 0\%    & 76.9 & 352   & 6.81 [6.16, 7.40] \\
+    HNSW post-filter    & 0.359 & [.346, .372]  &  5 & 3.70 & 70.9\% & 1.45 & 2.2   & 0.16 [0.15, 0.18] \\
+    HNSW iterative      & 0.686 & [.670, .702]  & 12 & 7.95 & 23.8\% & 10.3 & 111   & 1.29 [1.19, 1.39] \\
+    IVFFlat post-filter & 0.598 & [.573, .620]  &  4 & 7.55 & 28.5\% & 10.5 & 36    & 1.37 [1.23, 1.52] \\
+    IVFFlat iterative   & 0.657 & [.633, .679]  &  4 & 10.0 & 0\%    & 11.1 & 1,499 & 2.72 [2.42, 2.98] \\
+    PostgreSQL default  & 0.396 & [.365, .427]  &  3 & 7.00 & 34.2\% & 2.07 & 28    & 0.27 [0.25, 0.30] \\
+    \midrule
+    \fk\ selectivity only & 0.943 & [.934, .951] & 17 & 10.0 & 0\% & 9.30 & 330 & 1.45 [1.33, 1.57] \\
+    \fk\ + probe          & 0.970 & [.960, .978] & 19 & 10.0 & 0\% & 9.78 & 290 & 1.76 [1.63, 1.89] \\
+    \fk\ + probe reuse    & \textbf{0.981} & [.975, .987] & \textbf{19} & 10.0 & 0\% & 9.43 & 285 & 1.50 [1.39, 1.60] \\
+    oracle                & 0.985 & [.983, .988] & 19 & 9.99 & 1.2\% & 5.64 & 314 & 1.00 \\
+    \midrule
+    DuckDB exact & 1.000 & --           & 19 & 10.0 & 0\% & 179 & 712   & 9.50 [8.33, 10.6] \\
+    DuckDB HNSW  & 0.993 & [.990, .995] & 19 & 10.0 & 0\% & 437 & 2,277 & 28.5 [25.5, 31.2] \\
+    \bottomrule
+  \end{tabular}
+\end{table*}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figs/recall.pdf}
+  \caption{Mean recall@10 per selectivity and correlation level (80 evaluation
+  queries per point). Correlated panels end at 30\%: a filter that keeps every
+  row cannot be correlated with the query.}
+  \label{fig:recall}
+\end{figure*}
+
+\subsection{RQ1: where fixed strategies fail}\label{sec:rq1}
+Table~\ref{tab:results} and Figure~\ref{fig:recall} answer RQ1. Slowdowns below
+1 mean faster than the oracle, which only happens by returning wrong or too few
+rows: HNSW post-filtering returns fewer than $k$ rows for 70.9\% of
+pairs and no row at all for 48.6\%.
+
+\textbf{Post-filtering fails at low local selectivity.} HNSW with
+\texttt{ef\_search}=40 yields about 40 candidates, so it returns $k$ qualifying
+rows only if $40\,s\ell \geq k$: without correlation it returns 0.05 rows on
+average at $s=0.1\%$ and reaches recall 0.91 only at $s=30\%$; under negative
+correlation it returns no rows in any cell.
+
+\textbf{Iterative scans fail under negative correlation.} HNSW iterative returns
+all 10 rows with recall 0.82--0.97 for uncorrelated and positive filters, but
+under negative correlation the qualifying rows lie outside the region the graph
+walk explores before its scan limit: it returns 0.2--9.4 rows with recall
+0.01--0.49 while spending 53--81\,ms. Continuing the scan costs tail latency:
+p99 is 111\,ms (1.5\,s for IVFFlat iterative).
+
+\textbf{PostgreSQL's default plan is the worst trade-off.} The recorded plan is
+an exact bitmap-AND plan at $s=0.1\%$ and an IVFFlat scan with
+\texttt{probes}=1 everywhere else. Above $s=0.1\%$ mean recall never exceeds 0.5
+in any cell, and 34.2\% of pairs return fewer than $k$ rows. The cost model sees
+the vector index as cheap but not that the filter will discard its output.
+
+\textbf{DuckDB VSS is accurate but slow.} Recall is $\geq 0.98$ in every cell,
+but p50 is 437\,ms, 2.4$\times$ DuckDB's own exact scan. Runtime profiles
+(JSON profiler, 3 evaluation queries per cell, 57 queries) show why. In 49
+queries the plan pushes the filter into the HNSW index scan, which emits exactly
+$k$ rows that a semi-join then matches back to the table (late
+materialization). All plan operators together account for only 0.4--4.4\,ms,
+while the query takes 30\,ms to 2.7\,s; the unfiltered top-10 through the same
+index takes 6.7\,ms. The remaining time is not attributed to any operator, and
+we attribute it to the filtered graph search inside the index scan, before it
+emits rows: it grows as local selectivity falls, from 31\,ms (positive, 0.3\%)
+and 250\,ms (none, 0.1\%) to 1.3--2.3\,s under negative correlation. In the
+other 8 queries (negative $\leq 1\%$, positive 1--3\%) the optimizer drops the
+index and scans all 1M rows with a top-$k$, at 0.3--0.8\,s. VSS thus avoids
+post-filtering's wrong answers by searching longer, which is accurate but
+pays the full cost of low local selectivity.
+
+\textbf{The best path depends on both dimensions.} At the same $s=0.1\%$, the
+oracle picks exact for every uncorrelated query but an index path for 72\% of
+positively correlated ones; at $s=30\%$ it picks
+HNSW post-filtering for 79\% of uncorrelated queries but exact for 84\% of
+negatively correlated ones.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figs/chooser.pdf}
+  \caption{Main workload: recall@10 (top) and p50 latency (bottom) of the three
+  chooser variants, the default plan and the oracle.}
+  \label{fig:chooser}
+\end{figure*}
+
+\subsection{RQ2: the chooser}\label{sec:rq2}
+Figure~\ref{fig:chooser} compares the chooser variants with the default plan
+and the oracle.
+
+\textbf{Against the default plan}, \fk\ raises mean recall by 0.585
+(CI 0.555--0.615) and is better on all 80 queries ($p < 10^{-14}$); it never
+returns fewer than $k$ rows.
+
+\textbf{The probe fixes negative correlation.} The selectivity-only rule fails
+under negative correlation at $s=10\%$ (recall 0.81) and 30\% (0.59); on these
+cells the probe raises recall from 0.699 to 0.998 (difference CI 0.26--0.34,
+better on 70 queries, worse on none), at a median cost of 2.0--2.3\,ms per
+query.
+
+\textbf{Probe reuse closes the gap to the oracle.} Without reuse, the chooser
+stayed 0.015 below the oracle in recall because it never took the fast
+post-filter path that the oracle prefers in uncorrelated and positive cells.
+With reuse, 37.8\% of evaluation pairs are answered from the probe itself
+with recall 0.986 at a median 3.5\,ms. Mean recall rises by 0.012 (CI
+0.008--0.015; better on 45 queries, worse on none, $p < 10^{-9}$) to 0.981, and
+the remaining gap to the oracle, 0.004 (CI $-0.002$--0.011, $p = 0.25$), is no
+longer significant. Reuse also saves time: the geometric-mean latency ratio of
+reuse to no reuse is 0.85 (CI 0.85--0.86), and the slowdown falls from
+1.76$\times$ to 1.50$\times$. The remaining slowdown comes from the exact path,
+which \fk\ takes for 48\% of pairs at a median 31\,ms: under negative
+correlation index paths rarely reach recall 0.9, and in the uncorrelated cells at
+$s \leq 1\%$ the probe sees too few qualifying rows to justify HNSW.
+
+\textbf{Range filters.} On the year workload (Figure~\ref{fig:year}), where
+correlation is moderate, the failures are milder but the same: the default plan
+reaches recall 0.432 (2 of 12 cells $\geq 0.9$), HNSW post-filtering 0.252 and
+HNSW iterative 0.830 (5 cells). \fk\ with reuse reaches 0.964 (CI 0.955--0.973)
+with all 12 cells $\geq 0.9$, against 0.949 and 9 cells for the
+selectivity-only rule, at 1.47$\times$ the oracle (0.978; difference 0.013,
+$p=0.23$). Here 27\% of pairs are answered by reuse (recall 0.969).
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.62\textwidth]{figs/chooser_year.pdf}
+  \caption{Year range-filter workload: recall@10 and p50 latency of the chooser
+  variants, the default plan and the oracle.}
+  \label{fig:year}
+\end{figure*}
+
+\begin{table}[t]
+  \caption{Decision rules replayed on the same per-query measurements (main
+  workload, evaluation queries, $m=100$). The cost model fits exact and HNSW
+  iterative latency on the calibration queries.}
+  \label{tab:ablation}
+  \footnotesize
+  \begin{tabular}{lcccc}
+    \toprule
+    Rule & Recall@10 & Cells & p50 ms & Slowdown \\
+    \midrule
+    selectivity only     & 0.936 & 17/19 & 6.41 & 1.10 \\
+    + probe              & 0.966 & 19/19 & 7.56 & 1.50 \\
+    + probe reuse        & 0.980 & 19/19 & 7.53 & 1.38 \\
+    latency cost model   & 0.937 & 17/19 & 8.24 & 1.52 \\
     \bottomrule
   \end{tabular}
 \end{table}
 
-\section{Baseline Results}
-% TODO: (1) yayinlanmis bir sonucun reproduce edilmesi (~%10 icinde ya da
-% sapmanin aciklamasi), (2) kendi fikrimizin ilk olcumleri.
-% Metrikler: Recall@10, p50/p99 latency, donen sonuc sayisi vs. k.
+\subsection{Ablation: rule versus cost model}\label{sec:ablation}
+Our Week~4 plan proposed replacing the rule with a cost model. We replay four
+decision rules on the same per-query measurements, using the probe hits $h$
+computed by brute force and the measured path latencies (Table~\ref{tab:ablation}).
+The cost model fits $\log t_{\text{exact}}$ against the qualifying rows
+$\hat{s}N$ (slope 0.63) and $\log t_{\text{HNSW-iter}}$ against the rows the
+graph must visit, $k\,m/(h+0.5)$ (slope 0.30), and takes the cheaper path; it
+also reuses the probe when $h \geq k$. It is \emph{less} accurate than the rule
+(0.937 vs.\ 0.980; on the year workload 0.926 vs.\ 0.961): both latency fits are right, but the cost
+model cannot see that HNSW iterative loses recall when local selectivity is low,
+which is exactly where it predicts HNSW to be cheap. The rule's $h=0 \Rightarrow$
+exact branch encodes this recall risk directly. A cost model for filtered vector
+search therefore needs an accuracy term, not just a latency term. The replay
+matches the measured recall of all three chooser variants within 0.007, but
+underestimates their slowdown by 0.12--0.35 because it omits the
+\texttt{EXPLAIN} call and PL/pgSQL overhead.
 
-\section{Plan for Weeks 5--8}
-% TODO: somut deneyler, riskler, ISIMLI fallback.
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figs/sens.pdf}
+  \caption{Sensitivity on the calibration queries. (a)~Probe size $m$ of
+  \fk\ + probe reuse. (b)~Recall vs.\ latency as \texttt{hnsw.ef\_search} grows
+  (labels). (c)~Unfiltered SIFT1M: our IVFFlat and HNSW curves and the
+  published ANN-Benchmarks point.}
+  \label{fig:sens}
+\end{figure*}
+
+\subsection{Sensitivity}\label{sec:sens}
+\textbf{Threshold $\tau$.} Replaying the selectivity-only rule for every $\tau$
+(Figure~\ref{fig:tau}), the slowdown on the calibration queries is lowest for
+$\tau \in [0.5\%, 1\%]$, which is why we chose 1\%; the evaluation queries show
+the same optimum. No $\tau$ reaches recall $\geq 0.9$ in all 19 cells below a
+5.2$\times$ slowdown, so a correlation signal is necessary, not just a better
+threshold.
+
+\textbf{Probe size $m$} (Figure~\ref{fig:sens}a). On the calibration queries,
+recall is flat (0.987--0.991, 19/19 cells) for $m \in \{25, 50, 100, 200\}$,
+while the reuse share grows from 25\% to 44\% and p50 from 10.2 to 13.7\,ms.
+A smaller probe is slightly faster here; we keep $m=100$ because the binomial
+argument of Section~\ref{sec:design} needs it for its error bounds at
+$s \geq 3\%$ and $s \leq 0.3\%$.
+
+\textbf{\texttt{ef\_search}} (Figure~\ref{fig:sens}b). Raising
+\texttt{ef\_search} from 40 to 400 lifts HNSW post-filtering from recall 0.377
+to 0.545 (5 to 9 cells) at 4.4$\times$ the latency, because more candidates
+survive only where local selectivity is high. HNSW iterative barely moves
+(0.716 to 0.735, 12 cells throughout): under negative correlation its recall
+stays at 0.01--0.65 for every setting. A larger search budget does not fix the
+failure; choosing the path does. \fk\ is insensitive (0.989 to 0.996) because
+it takes the HNSW path only when the probe saw qualifying rows.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\columnwidth]{figs/tau.pdf}
+  \caption{Selectivity-only rule for varying $\tau$, replayed from the recorded
+  per-query measurements. Star: measured at $\tau=1\%$.}
+  \label{fig:tau}
+\end{figure}
+
+% =========================================================================
+\section{Threats to Validity}\label{sec:threats}
+\emph{Environment.} PostgreSQL runs in Docker under WSL2 and DuckDB natively on
+Windows, so cross-engine latencies are indicative only; all PostgreSQL
+strategies share one environment and one session. \emph{Plans.} One plan per
+cell is recorded; individual queries can get other plans. \emph{Workload.} One
+dataset and one embedding model; filters are categorical or numeric ranges with
+a fixed $k=10$. Larger $k$ makes reuse rarer ($h \geq k$) and shifts work to the
+other paths. \emph{Hardness.} Lim et al.~\cite{lim2026hardness} show that
+selectivity and correlation do not capture all query hardness. Our probe
+measures local selectivity around $q$ directly, which is what decides whether
+post-filtering and graph search find $k$ rows, but we treat the cells as a
+controlled map, not a full hardness model. \emph{Replays.} The $\tau$ and
+ablation replays reuse measured path latencies and omit PL/pgSQL overhead; we
+validate them against the measured chooser variants. \emph{Updates.} We measure
+a static table; HNSW quality and planner statistics under heavy updates are out
+of scope.
+
+% =========================================================================
+\section{Related Work}\label{sec:related}
+\textbf{ANN indexes and benchmarks.} pgvector implements
+HNSW~\cite{malkov2020hnsw} and IVFFlat, based on the inverted file of J\'egou et
+al.~\cite{jegou2011pq}. DiskANN's Vamana graph~\cite{subramanya2019diskann}
+underlies several filtered variants. ANN-Benchmarks~\cite{aumuller2020annbenchmarks}
+defines our recall methodology and provides our baseline.
+
+\textbf{Filter-aware ANN indexes.} Filtered-DiskANN~\cite{gollapudi2023filtereddiskann}
+builds label information into the graph, SeRF~\cite{zuo2024serf} targets numeric
+range filters, and ACORN~\cite{patel2024acorn} and NaviX~\cite{sehgal2025navix}
+make HNSW search predicate-agnostic. All of them require a new or modified index;
+\fk\ works with the indexes a PostgreSQL user already has.
+
+\textbf{Vector search in database systems.} Milvus~\cite{wang2021milvus} filters
+and partitions in a purpose-built vector database. PASE~\cite{yang2020pase}
+brought ANN indexes into PostgreSQL, and Zhang et al.~\cite{zhang2024limitations}
+analyze why it lags behind specialized libraries. VBASE~\cite{zhang2023vbase}
+attacks the short-result problem of post-filtering inside the executor, as
+pgvector~0.8's iterative scans do; our results show that this alone does not
+help under negative correlation. AnalyticDB-V~\cite{wei2020analyticdbv} chooses
+among hybrid plans with a cost model in a proprietary engine; our ablation shows
+why such a model needs an accuracy term. Pan et al.~\cite{pan2024survey} classify
+pre-, post- and single-stage filtering.
+
+\textbf{Access paths and filtered-search evaluation.} Cost-based access path
+selection goes back to System~R~\cite{selinger1979access}. Sanca and
+Ailamaki~\cite{sanca2024accesspaths} study scan versus index probe for mixed
+vector--relational search. Lu et al.~\cite{lu2026filteragnostic} compare
+filtering strategies in a PostgreSQL-compatible system and find no single winner;
+Amanbayev et al.~\cite{amanbayev2026filtered} report that pgvector's optimizer
+sometimes picks poor plans. We found no open-source run-time chooser that
+combines the engine's selectivity estimate with a cheap correlation signal,
+needs no new index, and is measured against every fixed strategy and an oracle.
+
+% =========================================================================
+\section{Conclusion}\label{sec:conclusion}
+Hybrid vector queries in relational engines fail silently: PostgreSQL's default
+plan returns fewer than half of the true neighbors for most filtered queries,
+post-filtering fails at low local selectivity, iterative scans fail under
+negative correlation, and DuckDB VSS is accurate but slower than its own exact
+scan. The decisive quantity is the local selectivity around the query, which
+the optimizer does not estimate but a 100-neighbor probe measures in about
+2\,ms. \fk\ uses this probe to choose a path and, when the probe already holds
+$k$ qualifying rows, returns them, which is exact whenever the probe is. With no
+new index it reaches recall within 0.004 (main) and 0.013 (year) of a
+per-query oracle, differences that are not significant, at about 1.5$\times$
+the oracle's latency. Natural next steps are to push the
+probe into the planner as a sampling-based correlation estimate, and to extend
+the cost model with an accuracy term.
+
+\textbf{Artifact.} \url{https://github.com/elif-deniz-goztok/filtered-vector-search};
+\texttt{python scripts/reproduce.py} regenerates every table and figure from the
+stored measurements, and \texttt{--experiments} reruns them.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}

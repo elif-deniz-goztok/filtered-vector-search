@@ -1,0 +1,56 @@
+{
+  "dataset": "sift-128-euclidean",
+  "n": 1000000,
+  "queries": 10000,
+  "index": "hnsw",
+  "lists": 4000,
+  "k": 10,
+  "pgvector": "0.8.0",
+  "postgres": "17.6 (Debian 17.6-1.pgdg12+1)",
+  "m": 16,
+  "ef_construction": 64,
+  "build_seconds": 237.0,
+  "index_mb": 782.2,
+  "runs": [
+    {
+      "ef_search": 10,
+      "recall": 0.7515,
+      "qps": 605.9
+    },
+    {
+      "ef_search": 20,
+      "recall": 0.863,
+      "qps": 573.1
+    },
+    {
+      "ef_search": 40,
+      "recall": 0.9366,
+      "qps": 423.3
+    },
+    {
+      "ef_search": 80,
+      "recall": 0.9767,
+      "qps": 287.3
+    },
+    {
+      "ef_search": 120,
+      "recall": 0.9879,
+      "qps": 222.5
+    },
+    {
+      "ef_search": 200,
+      "recall": 0.9954,
+      "qps": 157.6
+    },
+    {
+      "ef_search": 400,
+      "recall": 0.9989,
+      "qps": 96.7
+    },
+    {
+      "ef_search": 800,
+      "recall": 0.9997,
+      "qps": 57.8
+    }
+  ]
+}

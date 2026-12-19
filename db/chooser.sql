@@ -1,6 +1,6 @@
 -- Selectivity + correlation probe tabanli access path chooser (CMP461 P8).
 --
--- filtered_knn(pred, q, k, sel_threshold, probe, probe_size):
+-- filtered_knn(pred, q, k, sel_threshold, probe, probe_size, reuse):
 --   1. PostgreSQL'in kendi selectivity tahminini alir (EXPLAIN, istatistiklerden).
 --   2. probe = true ise: sorgunun FILTRESIZ en yakin probe_size komsusunu HNSW ile
 --      alir ve kacinin filtreyi gectigini sayar (hits). Bu, filtre-vektor
@@ -12,6 +12,10 @@
 --        hits = 1   -> karar selectivity tahminine kalir.
 --      probe = false ise karar sadece selectivity tahminine gore verilir
 --      (tahmin >= sel_threshold -> HNSW, degilse exact). Ablation icin.
+--      reuse = true ise (v3) ve hits >= k: probe'un dondurdugu filtreyi gecen
+--      satirlar zaten filtreli top-k'nin kendisidir (filtreli k. komsu filtresiz
+--      ilk probe_size icindedir). Bunlar dogrudan dondurulur: ek sorgu yok
+--      (path = 'probe_reuse'). Oracle'in HNSW post-filter sectigi bolgenin karsiligi.
 --   3. HNSW yolu k'dan az sonuc dondururse exact'e geri doner (fallback).
 -- Yeni bir index gerektirmez; papers tablosundaki HNSW ve B-tree index'leri yeterli.
 --
@@ -27,7 +31,8 @@ CREATE OR REPLACE FUNCTION filtered_knn(
     k integer DEFAULT 10,
     sel_threshold double precision DEFAULT 0.01,
     probe boolean DEFAULT true,
-    probe_size integer DEFAULT 100)
+    probe_size integer DEFAULT 100,
+    reuse boolean DEFAULT false)
 RETURNS TABLE (id integer, dist double precision, path text)
 LANGUAGE plpgsql AS $$
 DECLARE
@@ -39,6 +44,9 @@ DECLARE
     use_index  boolean;
     ids        integer[];
     dists      double precision[];
+    p_ids      integer[];
+    p_dists    double precision[];
+    orig_ef    text;
 BEGIN
     -- 1) Planner'in selectivity tahmini
     EXECUTE format('EXPLAIN (FORMAT JSON) SELECT 1 FROM papers WHERE %s', pred) INTO plan;
@@ -53,12 +61,20 @@ BEGIN
         PERFORM set_config('enable_bitmapscan', 'off', true);
         PERFORM set_config('enable_sort', 'off', true);
         PERFORM set_config('hnsw.iterative_scan', 'off', true);
+        orig_ef := current_setting('hnsw.ef_search');
         PERFORM set_config('hnsw.ef_search', greatest(probe_size, 40)::text, true);
         EXECUTE format(
-            'SELECT count(*) FROM (SELECT p.* FROM papers p
-                                   ORDER BY p.embedding <=> $1 LIMIT $2) s WHERE %s', pred)
-            INTO hits USING q, probe_size;
-        PERFORM set_config('hnsw.ef_search', '40', true);
+            'SELECT array_agg(s.id ORDER BY s._d), array_agg(s._d ORDER BY s._d)
+             FROM (SELECT p.*, (p.embedding <=> $1)::double precision AS _d FROM papers p
+                   ORDER BY p.embedding <=> $1 LIMIT $2) s WHERE %s', pred)
+            INTO p_ids, p_dists USING q, probe_size;
+        PERFORM set_config('hnsw.ef_search', orig_ef, true);
+        hits := coalesce(cardinality(p_ids), 0);
+        IF reuse AND hits >= k THEN
+            RETURN QUERY SELECT u.i, u.d, 'probe_reuse'::text
+                         FROM unnest(p_ids[1:k], p_dists[1:k]) AS u(i, d);
+            RETURN;
+        END IF;
         use_index := hits >= 2 OR (hits >= 1 AND est_sel >= sel_threshold);
     ELSE
         use_index := est_sel >= sel_threshold;

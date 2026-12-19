@@ -16,9 +16,16 @@ Steps:
      and single-client QPS
   5. write results/baseline_sift1m.json and paper/baseline_values.tex
 
+Week 5 extension (--hnsw): the same SIFT1M table with an HNSW index at the
+parameters of our main experiments (m = 16, ef_construction = 64) and an
+ef_search sweep. ANN-Benchmarks does not publish a pgvector HNSW curve, so this
+is a calibration of our HNSW setting, not a reproduction. Writes
+results/baseline_sift1m_hnsw.json.
+
 Usage (PostgreSQL from docker-compose.yml must be running):
     pip install h5py
     python scripts/reproduce_baseline.py
+    python scripts/reproduce_baseline.py --hnsw --skip-load     (table already loaded)
 (defaults: --lists 4000 --published-probes 100 --published-recall 0.98926)
 """
 import argparse
@@ -73,6 +80,45 @@ def ab_recall(ret_dists, true_dists):
     return sum(d <= thr for d in ret_dists[:K]) / K
 
 
+EF_GRID = [10, 20, 40, 80, 120, 200, 400, 800]
+
+
+def hnsw_sweep(con, test, gt_dist, info):
+    """HNSW (m=16, ef_construction=64, as in load_pg.py) on SIFT1M, ef_search sweep."""
+    info.update(index="hnsw", m=16, ef_construction=64)
+    con.execute("SET maintenance_work_mem = '3GB'")
+    con.execute("DROP INDEX IF EXISTS sift_ivf")
+    con.execute("DROP INDEX IF EXISTS sift_hnsw")
+    print("building HNSW (m=16, ef_construction=64) ...")
+    t0 = time.time()
+    con.execute("CREATE INDEX sift_hnsw ON sift USING hnsw (embedding vector_l2_ops) "
+                "WITH (m = 16, ef_construction = 64)")
+    info["build_seconds"] = round(time.time() - t0, 1)
+    print(f"  build: {info['build_seconds']} s")
+    con.execute("VACUUM ANALYZE sift")
+    info["index_mb"] = round(con.execute(
+        "SELECT pg_relation_size('sift_hnsw')").fetchone()[0] / 2**20, 1)
+    con.execute("SET enable_seqscan = off")
+    sql = f"SELECT embedding <-> %s AS d FROM sift ORDER BY embedding <-> %s LIMIT {K}"
+    runs = []
+    for ef in EF_GRID:
+        con.execute(f"SET hnsw.ef_search = {ef}")
+        for q in test[:100]:
+            con.execute(sql, (q, q)).fetchall()
+        rec, t0 = [], time.perf_counter()
+        for q, gd in zip(test, gt_dist):
+            d = [r[0] for r in con.execute(sql, (q, q)).fetchall()]
+            rec.append(ab_recall(d, gd))
+        el = time.perf_counter() - t0
+        runs.append({"ef_search": ef, "recall": round(float(np.mean(rec)), 4),
+                     "qps": round(len(test) / el, 1)})
+        print(runs[-1], flush=True)
+    info["runs"] = runs
+    con.execute("DROP INDEX sift_hnsw")      # free 0.5 GB; the table stays for reruns
+    (ROOT / "results/baseline_sift1m_hnsw.json").write_text(json.dumps(info, indent=2))
+    print("written: results/baseline_sift1m_hnsw.json")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lists", type=int, default=4000)
@@ -82,6 +128,7 @@ def main():
     ap.add_argument("--published-qps", type=float, default=19.44)
     ap.add_argument("--published-probes", type=int, default=100)
     ap.add_argument("--skip-load", action="store_true")
+    ap.add_argument("--hnsw", action="store_true", help="HNSW ef_search sweep instead of IVFFlat")
     args = ap.parse_args()
 
     h5 = ROOT / "data/raw/sift-128-euclidean.hdf5"
@@ -100,7 +147,10 @@ def main():
         info["pgvector"] = con.execute(
             "SELECT extversion FROM pg_extension WHERE extname='vector'").fetchone()[0]
         info["postgres"] = con.execute("SHOW server_version").fetchone()[0]
-        if not args.skip_load:
+        have = con.execute("SELECT to_regclass('sift') IS NOT NULL").fetchone()[0]
+        if args.skip_load and not have:
+            print("table sift not found: loading it despite --skip-load")
+        if not args.skip_load or not have:
             con.execute("DROP TABLE IF EXISTS sift")
             con.execute("CREATE TABLE sift (id int PRIMARY KEY, embedding vector(128))")
             t0 = time.time()
@@ -109,6 +159,8 @@ def main():
                 for i, v in enumerate(train):
                     cp.write_row((i, v))
             info["load_seconds"] = round(time.time() - t0, 1)
+        if args.hnsw:
+            return hnsw_sweep(con, test, gt_dist, info)
         # IVFFlat with 4000 lists needs ~3.2 GB for k-means: give it 4 GB, single process
         con.execute("SET maintenance_work_mem = '4GB'")
         con.execute("SET max_parallel_maintenance_workers = 0")

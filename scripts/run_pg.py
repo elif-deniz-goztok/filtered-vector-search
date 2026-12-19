@@ -5,9 +5,14 @@ Kullanim:  docker compose up -d
            python scripts/run_pg.py                      (1M, tum workload, 3 tekrar)
            python scripts/run_pg.py --n 10000 --reps 1   (hizli deneme)
            python scripts/run_pg.py --q 20 --strategies exact hnsw_post
+           python scripts/run_pg.py --workload year --reps 5      (range-filter workload)
+           python scripts/run_pg.py --q 20 --strategies chooser_reuse --probe-size 50 --tag m50
+                                                                   (sensitivity sweep)
 
 Girdi:  papers tablosu (load_pg.py), data/queries_<n>.npy, data/workload_<n>.parquet
-Cikti:  results/pg_<n>.parquet     her satir bir olcum:
+        (--workload year: data/workload_year_<n>.parquet)
+Cikti:  results/pg_<n>.parquet     her satir bir olcum (--tag X ile results/pg_X_<n>.parquet;
+                                   --workload year ise varsayilan tag "year"):
           strategy, qid, corr, target_sel, rep, latency_ms, n_ret, recall, timeout,
           path (sadece chooser: exact / hnsw_iter / fallback_exact),
           ids, dists (donen sonuclar; recall gerekirse olcum tekrarlanmadan
@@ -34,6 +39,12 @@ Stratejiler (hepsi ayni SQL: WHERE <filtre> ORDER BY embedding <=> q LIMIT k):
               donerse exact'e fallback. HNSW ve B-tree index'leri var (IVFFlat gizli).
   chooser     filtered_knn(probe=true): ayrica filtresiz en yakin 100 komsudan
               kacinin filtreyi gectigine bakarak correlation'i tahmin eder.
+  chooser_reuse  filtered_knn(probe=true, reuse=true) (v3): probe'da filtreyi gecen
+              en az k satir varsa onlari dogrudan dondurur (path = probe_reuse).
+
+--ef-search E: HNSW stratejilerinde (ve chooser'larin HNSW iterative yolunda)
+hnsw.ef_search = E (varsayilan 40). --probe-size M: chooser'larin probe boyutu
+(varsayilan 100).
 
 Sadece bazi stratejiler calistirilirsa (--strategies), results/pg_<n>.parquet
 icindeki diger stratejilerin olcumleri korunur; yalnizca calistirilanlar yenilenir.
@@ -74,6 +85,7 @@ STRATEGIES = {
     "pg_default": dict(drop=[], gucs={}),
     "chooser_sel": dict(drop=["ivf"], gucs={}, func=True, probe=False),
     "chooser": dict(drop=["ivf"], gucs={}, func=True, probe=True),
+    "chooser_reuse": dict(drop=["ivf"], gucs={}, func=True, probe=True, reuse=True),
 }
 CHOOSER_THRESHOLD = 0.01  # q<20 denemesindeki exact / hnsw_iter kesisim noktasindan
 
@@ -102,10 +114,17 @@ def main():
     ap.add_argument("--reps", type=int, default=3)
     ap.add_argument("--timeout", type=int, default=30, help="sorgu basina saniye")
     ap.add_argument("--strategies", nargs="+", default=list(STRATEGIES))
+    ap.add_argument("--workload", default="", help="'' (category/rand_num) ya da 'year'")
+    ap.add_argument("--tag", default=None, help="cikti dosya etiketi (varsayilan: --workload)")
+    ap.add_argument("--ef-search", type=int, default=40)
+    ap.add_argument("--probe-size", type=int, default=100)
     args = ap.parse_args()
+    tag = args.workload if args.tag is None else args.tag
+    sfx = f"{tag}_{args.n}" if tag else f"{args.n}"
+    wl_name = f"workload_{args.workload}_{args.n}" if args.workload else f"workload_{args.n}"
 
     Q = np.load(ROOT / "data" / f"queries_{args.n}.npy")
-    wl = pd.read_parquet(ROOT / "data" / f"workload_{args.n}.parquet")
+    wl = pd.read_parquet(ROOT / "data" / f"{wl_name}.parquet")
     if args.q is not None:
         wl = wl[wl["qid"] < args.q]
     wl = wl.reset_index(drop=True)
@@ -130,15 +149,19 @@ def main():
             with conn.transaction(force_rollback=True):
                 for idx in cfg["drop"]:
                     cur.execute(f"DROP INDEX IF EXISTS papers_{idx}_idx")
-                for k, v in cfg["gucs"].items():
+                gucs = dict(cfg["gucs"])
+                if strat != "pg_default":  # pg_default: pgvector varsayilanlari
+                    gucs["hnsw.ef_search"] = str(args.ef_search)
+                for k, v in gucs.items():
                     cur.execute(f"SET LOCAL {k} = '{v}'")
                 cur.execute(f"SET LOCAL statement_timeout = '{args.timeout}s'")
 
                 def query_for(i):
                     q, pred = Q[wl.at[i, "qid"]], wl.at[i, "where_sql"]
                     if cfg.get("func"):
-                        return ("SELECT id, dist, path FROM filtered_knn(%s, %s, %s, %s, %s)",
-                                (pred, q, args.k, CHOOSER_THRESHOLD, cfg["probe"]))
+                        return ("SELECT id, dist, path FROM filtered_knn(%s, %s, %s, %s, %s, %s, %s)",
+                                (pred, q, args.k, CHOOSER_THRESHOLD, cfg["probe"],
+                                 args.probe_size, cfg.get("reuse", False)))
                     return (f"SELECT id, (embedding <=> %s)::float8, NULL::text "
                             f"FROM papers WHERE {pred} "
                             f"ORDER BY embedding <=> %s LIMIT {args.k}", (q, q))
@@ -186,8 +209,10 @@ def main():
     res = pd.DataFrame(rows, columns=["strategy", "qid", "corr", "target_sel", "rep",
                                       "latency_ms", "n_ret", "recall", "timeout", "path",
                                       "ids", "dists"])
-    out = ROOT / "results" / f"pg_{args.n}.parquet"
-    plans_path = ROOT / "results" / f"pg_plans_{args.n}.json"
+    res["ef_search"] = args.ef_search
+    res["probe_size"] = args.probe_size
+    out = ROOT / "results" / f"pg_{sfx}.parquet"
+    plans_path = ROOT / "results" / f"pg_plans_{sfx}.json"
     out.parent.mkdir(exist_ok=True)
     if out.exists():  # calistirilmayan stratejilerin onceki olcumlerini koru
         old = pd.read_parquet(out)
@@ -211,7 +236,7 @@ def main():
         t = summ.loc[corr]
         cell = (t["recall"].map("{:.2f}".format) + " / " + t["p50"].map("{:.1f}".format))
         print(cell.unstack("strategy").to_string())
-    for name in ("chooser_sel", "chooser"):
+    for name in ("chooser_sel", "chooser", "chooser_reuse"):
         ch = res[res["strategy"] == name]
         if len(ch):
             print(f"\n--- {name}: secilen yol (olcumlerin orani) ---")
